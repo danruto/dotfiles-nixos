@@ -174,26 +174,28 @@ local function upload_image(ssh, path)
   rex.log("warn", "paste image: " .. (got and got.stderr or "ssh failed"))
 end
 
+local function paste_image(ctx)
+  local path = capture_image()
+  local fg = path and foreground(ctx.block_id)
+  local ssh = fg and ssh_args(fg)
+  if ssh then path = upload_image(ssh, path) or path end
+  if not path then
+    rex.client.queue("pane.send_key", { key = "ctrl+v" })
+    return
+  end
+  rex.call("block.event", {
+    session_id = ctx.session_id,
+    block_id   = ctx.block_id,
+    event      = { type = "paste", payload = { text = path } },
+  })
+end
+
 rex.action{
   name        = "paste_image",
   title       = "Paste Clipboard Image",
   category    = "Pane",
   description = "Pastes a screenshot as a path, uploading it to the pane's host over ssh",
-  run         = function(ctx)
-    local path = capture_image()
-    local fg = path and foreground(ctx.block_id)
-    local ssh = fg and ssh_args(fg)
-    if ssh then path = upload_image(ssh, path) or path end
-    if not path then
-      rex.client.queue("pane.send_key", { key = "ctrl+v" })
-      return
-    end
-    rex.call("block.event", {
-      session_id = ctx.session_id,
-      block_id   = ctx.block_id,
-      event      = { type = "paste", payload = { text = path } },
-    })
-  end,
+  run         = paste_image,
 }
 
 -- Sessions (herdr spaces) ----------------------------------------------------
@@ -495,18 +497,51 @@ bind({ p .. "x" }, "pane.close")
 bind({ p .. "shift+x" }, "client.tab.close")
 bind({ p .. "shift+d" }, "session.close")
 
-bind({ "ctrl+v" }, "paste_image")
+-- Pasting ---------------------------------------------------------------------
+-- The clipboard belongs to the client, so a client that offers pane.paste gets
+-- the text itself. The image path only works where the server can reach the
+-- client's clipboard (the Mac, through OrbStack's `mac`); elsewhere it would
+-- just swallow ctrl+v, so those clients use Rex's paste instead.
+
+local function client_actions(ctx)
+  if not ctx.client_id then return nil end
+  return rex.call("client.inspect", { client_id = ctx.client_id })
+end
+
+local function offers(info, name)
+  for _, action in ipairs(info and info.actions or {}) do
+    if action.name == name then return true end
+  end
+  return false
+end
+
+local function client_platform(info)
+  return info and info.client and info.client.info and info.client.info.platform
+end
+
+rex.bind("ctrl+v", function(ctx)
+  local info = client_actions(ctx)
+  if client_platform(info) ~= "darwin" and offers(info, "pane.paste") then
+    rex.client.queue("pane.paste")
+    return true
+  end
+  paste_image(ctx)
+  return true
+end)
+
 -- Client-side fallback for hosts this server can't copy to; needs the file on
 -- disk, so it suits screenshots saved to the Desktop. pane.insert_file is
--- Mac-only, so ask the client first and let the key through where it isn't.
+-- Mac-only; elsewhere paste the clipboard text, and if the client offers
+-- neither let the key through.
 rex.bind("ctrl+shift+v", function(ctx)
-  if not ctx.client_id then return false end
-  local got = rex.call("client.inspect", { client_id = ctx.client_id })
-  for _, action in ipairs(got and got.actions or {}) do
-    if action.name == "pane.insert_file" then
-      rex.client.queue("pane.insert_file")
-      return true
-    end
+  local info = client_actions(ctx)
+  if offers(info, "pane.insert_file") then
+    rex.client.queue("pane.insert_file")
+    return true
+  end
+  if offers(info, "pane.paste") then
+    rex.client.queue("pane.paste")
+    return true
   end
   return false
 end)
