@@ -498,52 +498,22 @@ bind({ p .. "shift+x" }, "client.tab.close")
 bind({ p .. "shift+d" }, "session.close")
 
 -- Pasting ---------------------------------------------------------------------
--- The clipboard belongs to the client, so a client that offers pane.paste gets
--- the text itself. The image path only works where the server can reach the
--- client's clipboard (the Mac, through OrbStack's `mac`); elsewhere it would
--- just swallow ctrl+v, so those clients use Rex's paste instead.
+-- Bind the client's paste action directly so the client reads its own
+-- clipboard; a Lua handler would have to queue the action back to the client,
+-- which it refuses unless Client: Remote Control is on. ctrl+alt+v keeps the
+-- Mac's screenshot-to-path paste, and ctrl+alt+shift+v its file insert.
+rex.bind("ctrl+v", "pane.paste")
+rex.bind("ctrl+shift+v", "pane.paste")
+rex.bind("ctrl+alt+v", "paste_image")
 
-local function client_actions(ctx)
-  if not ctx.client_id then return nil end
-  return rex.call("client.inspect", { client_id = ctx.client_id })
-end
-
-local function offers(info, name)
-  for _, action in ipairs(info and info.actions or {}) do
-    if action.name == name then return true end
-  end
-  return false
-end
-
-local function client_platform(info)
-  return info and info.client and info.client.info and info.client.info.platform
-end
-
-rex.bind("ctrl+v", function(ctx)
-  local info = client_actions(ctx)
-  local platform = client_platform(info)
-  if platform ~= "macos" and platform ~= "darwin"
-      and offers(info, "pane.paste") then
-    rex.client.queue("pane.paste")
-    return true
-  end
-  paste_image(ctx)
-  return true
-end)
-
--- Client-side fallback for hosts this server can't copy to; needs the file on
--- disk, so it suits screenshots saved to the Desktop. pane.insert_file is
--- Mac-only; elsewhere paste the clipboard text, and if the client offers
--- neither let the key through.
-rex.bind("ctrl+shift+v", function(ctx)
-  local info = client_actions(ctx)
-  if offers(info, "pane.insert_file") then
-    rex.client.queue("pane.insert_file")
-    return true
-  end
-  if offers(info, "pane.paste") then
-    rex.client.queue("pane.paste")
-    return true
+rex.bind("ctrl+alt+shift+v", function(ctx)
+  if not ctx.client_id then return false end
+  local got = rex.call("client.inspect", { client_id = ctx.client_id })
+  for _, action in ipairs(got and got.actions or {}) do
+    if action.name == "pane.insert_file" then
+      rex.client.queue("pane.insert_file")
+      return true
+    end
   end
   return false
 end)
