@@ -521,7 +521,9 @@ end
 
 rex.bind("ctrl+v", function(ctx)
   local info = client_actions(ctx)
-  if client_platform(info) ~= "darwin" and offers(info, "pane.paste") then
+  local platform = client_platform(info)
+  if platform ~= "macos" and platform ~= "darwin"
+      and offers(info, "pane.paste") then
     rex.client.queue("pane.paste")
     return true
   end
