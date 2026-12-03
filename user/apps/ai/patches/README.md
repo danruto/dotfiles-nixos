@@ -9,9 +9,9 @@ Maintenance scripts live under `scripts/ai/<extension>/`; checks shared by
 extensions live under `scripts/ai/shared/`. Add future extension scripts to their
 own directory rather than the top-level `scripts/` list.
 
-## PiG 0.8.0
+## PiG
 
-`pi-pig.nix` builds the fixed-hash `v0.8.0` source archive with Go 1.27.3. It carries no patch: upstream now registers migrated Node event listeners with the runtime-owned cleanup mechanism itself. The upstream source commit is `73585394f40cde45fd40889db265179ac3c2af99`.
+`pi-pig.nix` builds the fixed-hash release archive and checks that the build uses the version in upstream's `.go-version`. It carries no patch: upstream registers migrated Node event listeners with the runtime-owned cleanup mechanism.
 
 The check phase runs upstream's event-bus lifetime tests (runtime invalidate, closed connection, stale unsubscribe, Node reload and shutdown) with disposable home and agent roots. The install check requires `pig --version` to print the upstream Pi version and the source to carry the pinned PiG release. The package keeps the runtime tools, default agent directory and Herdr reporter.
 

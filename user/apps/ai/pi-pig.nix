@@ -4,6 +4,7 @@
 
 let
   version = "0.9.0";
+  goVersion = "1.27.4";
   upstreamRevision = "3a5a35ae8ae17f89288fbcc2fc5ed3397357e7ee";
   platforms = [ "x86_64-linux" "aarch64-linux" "aarch64-darwin" ];
   # herdr-pig v0.2.1, Apache-2.0. Loaded only by PiG via llm.nix's home.file.
@@ -13,7 +14,7 @@ let
     hash = "sha256-CYiy0xLsiFe9qSqBMKchaV6iWecrPgQ+8y8C3bARdBE=";
   };
 in
-assert lib.assertMsg (go.version == "1.27.3") "PiG ${version} requires Go 1.27.3";
+assert lib.assertMsg (go.version == goVersion) "PiG ${version} requires Go ${goVersion}, but nixpkgs supplies ${go.version}";
 buildGoModule {
   pname = "pig";
   inherit version;
@@ -29,6 +30,12 @@ buildGoModule {
   # The extension host needs the Go compiler at runtime.
   allowGoReference = true;
   preBuild = ''
+    required="go$(< .go-version)"
+    actual="$(go env GOVERSION)"
+    if [ "$actual" != "$required" ]; then
+      echo "PiG ${version} pins $required, but the build uses $actual" >&2
+      exit 1
+    fi
     export GOFLAGS="$GOFLAGS -trimpath"
   '';
   env = {
