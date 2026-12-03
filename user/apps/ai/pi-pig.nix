@@ -3,8 +3,8 @@
 }:
 
 let
-  version = "0.8.0";
-  upstreamRevision = "73585394f40cde45fd40889db265179ac3c2af99";
+  version = "0.9.0";
+  upstreamRevision = "3a5a35ae8ae17f89288fbcc2fc5ed3397357e7ee";
   platforms = [ "x86_64-linux" "aarch64-linux" "aarch64-darwin" ];
   # herdr-pig v0.2.1, Apache-2.0. Loaded only by PiG via llm.nix's home.file.
   herdrExtension = fetchurl {
@@ -20,7 +20,7 @@ buildGoModule {
 
   src = fetchurl {
     url = "https://github.com/MichaelKinsy/PiG/archive/refs/tags/v${version}.tar.gz";
-    hash = "sha256-ZUSgJrZLxmuy5DjbaIc+7NLcCcA9YWa1NRl/3ddtLkM=";
+    hash = "sha256-cb81b2Tq99crXk5kaQLdbP6jPXSYiaaLSDKj8zLG3zA=";
   };
 
   vendorHash = "sha256-oRD+lArStyahDbfdUHgSUXcFlJNEqsDx36TmJ2JYwnc=";
