@@ -58,6 +58,16 @@ in
 
   # home-manager owns ~/.ssh/config when programs.ssh.enable = true,
   # so any "global" defaults must live here as a Host * matchBlock.
+
+  # One agent owns SSH: gpg-agent, whose key passphrase is preset at login by
+  # system/security/gpg.nix. Any other value — gnome-keyring's stale
+  # /run/user/1000/gcr/ssh, or a pane that inherited one — leaves ssh with no
+  # agent, so it blocks on a passphrase prompt nothing can answer and git pull
+  # hangs instead of failing fast.
+  home.sessionVariables = lib.optionalAttrs pkgs.stdenv.hostPlatform.isLinux {
+    SSH_AUTH_SOCK = "\${XDG_RUNTIME_DIR}/gnupg/S.gpg-agent.ssh";
+  };
+
   programs.ssh = {
     enable = true;
     enableDefaultConfig = false;
@@ -67,6 +77,12 @@ in
         ProxyCommand = "${cloudflared}/bin/cloudflared access ssh --hostname %h";
         User = username;
         IdentitiesOnly = "yes";
+      };
+
+      "ssh-nm.pixelbru.sh" = {
+        IdentityFile = "~/.ssh/ssh-nm_ed25519";
+        ServerAliveInterval = 30;
+        ServerAliveCountMax = 4;
       };
 
       # VMs are reached at <name>.exe.xyz, which the shared certificate does not
