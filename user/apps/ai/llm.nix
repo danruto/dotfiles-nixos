@@ -174,7 +174,7 @@ in
     # opencode
     sox # voice for cc
     revdiff
-    # amp-cli
+    amp-cli
     # gemini-cli
     # codex
     # nur.repos.charmbracelet.crush
