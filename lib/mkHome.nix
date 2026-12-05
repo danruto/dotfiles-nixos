@@ -5,12 +5,13 @@
 
 { hostname
 , system
+, hostDir ? hostname
 , ...
 }@hostArgs:
 let
   p = pkgsBySystem.${system};
 
-  identity = removeAttrs hostArgs [ "hostname" "system" ];
+  identity = removeAttrs hostArgs [ "hostname" "system" "hostDir" ];
   id = defaults // identity;
 in
 home-manager.lib.homeManagerConfiguration {
@@ -19,7 +20,7 @@ home-manager.lib.homeManagerConfiguration {
     inputs.stylix.homeModules.stylix
     ../system/theme.nix
     ../user/theme.nix
-    (../hosts + "/${hostname}/home.nix")
+    (../hosts + "/${hostDir}/home.nix")
   ];
   extraSpecialArgs = baseSpecialArgs // id // {
     inherit hostname system;

@@ -101,6 +101,7 @@
 
       homeConfigurations = {
         "danruto@orb-arch" = mkHome { hostname = "orb-arch"; system = "aarch64-linux"; };
+        "danruto@dev-arch" = mkHome { hostname = "dev-arch"; hostDir = "orb-arch"; system = "aarch64-linux"; };
       };
     };
 
