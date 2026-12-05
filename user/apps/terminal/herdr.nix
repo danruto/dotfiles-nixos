@@ -8,17 +8,22 @@ in
     hc
   ];
 
-  # The hc core runs from its own copy of the binary, so a new package alone
-  # leaves the old core running. `hc update --from` swaps it in place and keeps
-  # every terminal alive. Skipped when no core is running, so a switch never
-  # starts one.
-  home.activation.hcUpdate = lib.hm.dag.entryAfter [ "reloadSystemd" ] ''
+  # A new package leaves the running core on the old binary. `hc update` refuses
+  # Nix copies, so restart the core from the new hc instead; terminals stay
+  # alive. Skipped when no core is running, so a switch never starts one.
+  home.activation.hcRestart = lib.hm.dag.entryAfter [ "reloadSystemd" ] ''
+    hcVersion() {
+      ${hc}/bin/hc server status --json 2>/dev/null | ${pkgs.jq}/bin/jq -r '.version // empty'
+    }
     if ${pkgs.procps}/bin/pgrep -u "$(id -u)" -f 'herdr-core serve' >/dev/null; then
-      running=$(${hc}/bin/hc server status --json 2>/dev/null | ${pkgs.jq}/bin/jq -r '.version // empty')
+      running=$(hcVersion)
       if [ -n "$running" ] && [ "$running" != "${hc.version}" ]; then
         verboseEcho "hc core $running -> ${hc.version}"
-        run ${hc}/bin/hc update --from ${hc}/bin/herdr-core \
-          || warnEcho "hc update to ${hc.version} failed; run: hc update --from ${hc}/bin/herdr-core"
+        run ${hc}/bin/hc server restart >/dev/null \
+          || warnEcho "hc server restart failed"
+        if [ -z "''${DRY_RUN:-}" ] && [ "$(hcVersion)" != "${hc.version}" ]; then
+          warnEcho "hc core is still $(hcVersion), not ${hc.version}; check: command -v herdr-core"
+        fi
       fi
     fi
   '';
