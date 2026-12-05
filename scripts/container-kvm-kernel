@@ -1,0 +1,102 @@
+#!/usr/bin/env bash
+# Build a KVM-enabled kernel for Apple container machines, so a machine with
+# virtualization=true gets /dev/kvm. The config comes from the installed default
+# kernel (Kata's), with only KVM and vhost added, so it follows Kata upgrades.
+#
+# Usage:
+#   container-kvm-kernel                     # build into the kernels dir
+#   container-kvm-kernel --machine dev-arch  # also point that machine at it
+#
+# Env:
+#   KERNELS_DIR        default: ~/Library/Application Support/com.apple.container/kernels
+#   CONTAINER_RUNTIME  default: docker
+
+set -euo pipefail
+
+KERNELS_DIR="${KERNELS_DIR:-$HOME/Library/Application Support/com.apple.container/kernels}"
+RUNTIME="${CONTAINER_RUNTIME:-docker}"
+MACHINE=""
+
+# Kata builds its kernel with Ubuntu 22.04's gcc 11.4; matching it keeps the
+# extracted config valid (CC_VERSION_TEXT and compiler-gated options).
+BUILDER_IMAGE="ubuntu:22.04@sha256:b000e69a50ff940390233025e7a337fb8469b509e2334fa4d018ac30f3e18cdb"
+BUILD_VOLUME="container-kvm-kernel-build"
+
+while [ $# -gt 0 ]; do
+    case "$1" in
+        --machine) MACHINE="$2"; shift 2 ;;
+        -h|--help) sed -n '2,13p' "$0" | sed 's/^# \?//'; exit 0 ;;
+        *) echo "unknown argument: $1" >&2; exit 2 ;;
+    esac
+done
+
+if [ ! -e "$KERNELS_DIR/default.kernel-arm64" ]; then
+    echo "no default kernel at $KERNELS_DIR/default.kernel-arm64" >&2
+    echo "run 'container system start' once so it installs one" >&2
+    exit 1
+fi
+
+OUT="$(mktemp -d "$KERNELS_DIR/.kvm-build.XXXXXX")"
+trap 'rm -rf "$OUT"; "$RUNTIME" volume rm "$BUILD_VOLUME" >/dev/null 2>&1 || true' EXIT
+
+"$RUNTIME" volume create "$BUILD_VOLUME" >/dev/null
+"$RUNTIME" run --rm -i \
+    -v "$BUILD_VOLUME:/build" \
+    -v "$KERNELS_DIR:/kernels:ro" \
+    -v "$OUT:/out" \
+    "$BUILDER_IMAGE" bash -s <<'BUILD'
+set -euo pipefail
+export DEBIAN_FRONTEND=noninteractive
+apt-get update -qq
+apt-get install -y -qq build-essential flex bison bc libssl-dev libelf-dev dwarves \
+    python3 cpio kmod xz-utils curl ca-certificates gnupg >/dev/null
+
+base=/kernels/default.kernel-arm64
+off=$(grep -a -b -o IKCFG_ST "$base" | head -1 | cut -d: -f1)
+[ -n "$off" ] || { echo "default kernel has no embedded config (CONFIG_IKCONFIG)" >&2; exit 1; }
+tail -c +"$((off + 9))" "$base" | gunzip -c 2>/dev/null > /build/base.config || true
+version=$(sed -n 's|^# Linux/arm64 \([0-9.]*\) Kernel Configuration$|\1|p' /build/base.config)
+[ -n "$version" ] || { echo "could not read the kernel version from the embedded config" >&2; exit 1; }
+echo "base kernel: $version"
+
+# kernel.org signs sha256sums.asc with its checksum autosigner key.
+autosigner=B8868C80BA62A1FFFAF5FDA9632D3A06589DA6B1
+cd /build
+url="https://cdn.kernel.org/pub/linux/kernel/v${version%%.*}.x"
+[ -f "linux-$version.tar.xz" ] || curl -sSfLO "$url/linux-$version.tar.xz"
+curl -sSfL -o sha256sums.asc "$url/sha256sums.asc"
+export GNUPGHOME=/build/gnupg
+mkdir -p -m 700 "$GNUPGHOME"
+gpg -q --auto-key-locate clear,wkd,nodefault --locate-keys autosigner@kernel.org >/dev/null
+status=$(gpg --status-fd 1 --verify sha256sums.asc 2>/dev/null || true)
+case "$status" in
+    *"VALIDSIG $autosigner "*) ;;
+    *) echo "sha256sums.asc is not signed by the kernel.org autosigner" >&2; exit 1 ;;
+esac
+grep " linux-$version.tar.xz\$" sha256sums.asc | sha256sum -c -
+
+rm -rf "linux-$version"
+tar -xf "linux-$version.tar.xz"
+cd "linux-$version"
+cp /build/base.config .config
+scripts/config --set-str LOCALVERSION "-kvm" \
+    -e VIRTUALIZATION -e KVM -e VHOST_MENU -e VHOST_NET -e VHOST_VSOCK
+make olddefconfig >/dev/null
+for opt in VIRTUALIZATION KVM VHOST_NET VHOST_VSOCK; do
+    grep -q "^CONFIG_$opt=y" .config || { echo "CONFIG_$opt did not stick" >&2; exit 1; }
+done
+make -j"$(nproc)" Image >/dev/null
+cp arch/arm64/boot/Image "/out/vmlinux-$version-kvm"
+cp .config "/out/config-$version-kvm"
+BUILD
+
+kernel="$(cd "$OUT" && ls vmlinux-*-kvm)"
+config="$(cd "$OUT" && ls config-*-kvm)"
+mv -f "$OUT/$kernel" "$KERNELS_DIR/$kernel"
+mv -f "$OUT/$config" "$KERNELS_DIR/$config"
+echo "built: $KERNELS_DIR/$kernel"
+
+if [ -n "$MACHINE" ]; then
+    container machine set -n "$MACHINE" "kernel=$KERNELS_DIR/$kernel" virtualization=true
+    echo "restart to apply: container machine stop $MACHINE"
+fi
