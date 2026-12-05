@@ -29,6 +29,7 @@ in
     ../../user/apps/terminal/herdr-app.nix
     ../../user/apps/terminal/rex-app.nix
     ../../user/apps/networking/ssh.nix
+    ../../user/apps/virt/container-machines.nix
   ];
 
   home.packages = with pkgs; [
