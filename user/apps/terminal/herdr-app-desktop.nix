@@ -11,15 +11,15 @@
 , freetype
 }:
 let
-  version = "0.1.18";
+  version = "0.1.20";
   targets = {
     x86_64-linux = {
       name = "linux-x86_64";
-      sha256 = "8a11edd79dd40b349f7286cf51910b62e21136daf8f03005a9fd2c4dc5830f83";
+      sha256 = "d52ba97b72b319e0457bccf97489cbea5b636fdbfbf8e50732fb7d17c2bcd2d4";
     };
     aarch64-linux = {
       name = "linux-aarch64";
-      sha256 = "3bf51505cb1e7d61e63ccdc2655e8819f4b452babead9922fe4bb6fe69e91350";
+      sha256 = "ded27ad7fc1e23932a4db951f42b6b8f7919bd57477fe3cbdc8a2f69922a6ff4";
     };
   };
   target = targets.${stdenv.hostPlatform.system}

@@ -6,14 +6,14 @@
 # To bump: ./bump-command-code.sh [version]
 buildNpmPackage (finalAttrs: {
   pname = "command-code";
-  version = "1.94.0";
+  version = "1.95.0";
 
   src = fetchurl {
     url = "https://registry.npmjs.org/command-code/-/command-code-${finalAttrs.version}.tgz";
-    hash = "sha512-uIwXRKjkNoRt/zHymJ7fK9iGx/NWijfqNo/ZBIaLcFXBsHCVZu3OLYa1FxvGZ3rPonV3lpZGg51oRRuT2e7nUg==";
+    hash = "sha512-pwKlQlVcAfTaymb7Y0qxbN4SaxXTLcOnHFtO8Kt2oFAZpZXOTydwRuJBlxWk4CGwsROE/8yweWy2+v1hMHoddQ==";
   };
 
-  npmDepsHash = "sha256-90RjWcu9OHRl9wVIsLRjN+qKg255MP3HqCQwn23CMsY=";
+  npmDepsHash = "sha256-Aao24pKzLeglEr40dKQqvwMJ9vNdWex6zBykwY1i08o=";
 
   postPatch = ''
     cp ${./command-code-package-lock.json} package-lock.json
