@@ -177,9 +177,3 @@ on-mode-changed = []
 
 [workspace-to-monitor-force-assignment]
     6 = ['secondary']        # You can specify multiple patterns.
-
-# Contour is a frameless Qt window (show_title_bar: false), which trips
-# AeroSpace's dialog heuristic and makes it float. Force it back to tiling.
-[[on-window-detected]]
-    if.app-id = 'org.contourterminal.Contour'
-    run = 'layout tiling'

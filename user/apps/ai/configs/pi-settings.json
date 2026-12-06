@@ -18,7 +18,7 @@
   "extensions": [],
   "fullscreenExitOutput": "resume-hint",
   "hideThinkingBlock": true,
-  "lastChangelogVersion": "1.5.0",
+  "lastChangelogVersion": "1.8.0",
   "packages": [
     "git:github.com/davebcn87/pi-autoresearch",
     "git:github.com/tintinweb/pi-manage-todo-list",
@@ -48,7 +48,6 @@
     },
     "../../dotfiles-nixos/user/apps/ai/configs/pi-hermes-patched.ts",
     "../../dev/pixelbrush/pb-skills",
-    "../../dev/nearmap/bubblebeam",
     "npm:pi-claude-bridge"
   ],
   "quietStartup": true,

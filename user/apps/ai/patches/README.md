@@ -13,7 +13,7 @@ own directory rather than the top-level `scripts/` list.
 
 `pi-pig.nix` builds the fixed-hash release archive and checks that the build uses the version in upstream's `.go-version`. It carries no patch: upstream registers migrated Node event listeners with the runtime-owned cleanup mechanism.
 
-The check phase runs upstream's event-bus lifetime tests (runtime invalidate, closed connection, stale unsubscribe, Node reload and shutdown) with disposable home and agent roots. The install check requires `pig --version` to print the upstream Pi version and the source to carry the pinned PiG release. The package keeps the runtime tools, default agent directory and Herdr reporter.
+The check phase runs upstream's event-bus lifetime tests (runtime invalidate, closed connection, stale unsubscribe, Node reload and shutdown) with disposable home and agent roots. The install check requires `pig --version` to print the upstream Pi version and the source to carry the pinned PiG release. The package keeps the runtime tools and default agent directory.
 
 Restart PiG after changing its package; `/reload` does not replace a running host binary.
 

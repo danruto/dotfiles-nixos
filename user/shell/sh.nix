@@ -6,9 +6,6 @@ let
     ls = "eza --icons -l -T -L=1";
     cat = "bat";
     fd = "fd -Lu";
-    # zj = "zellij --layout compact";
-    zj = "zellij";
-    zjp = "zellij a personal";
     # nixos-rebuild = "systemd-run --no-ask-password --uid=0 --system --scope -p MemoryLimit=16000M -p CPUQuota=60% nixos-rebuild";
     # home-manager = "systemd-run --no-ask-password --uid=1000 --user --scope -p MemoryLimit=16000M -p CPUQuota=60% home-manager";
     norb = "sudo nixos-rebuild switch --flake .#system";
@@ -135,10 +132,7 @@ in
           gpg-connect-agent updatestartuptty /bye > /dev/null 2>&1
       end
 
-      # iris execs itself over the shell and runs fish in its own inner pty,
-      # which hides the agent process (and its OSC titles) from herdr's pane —
-      # agents then never appear in herdr's sidebar. Skip it in herdr panes.
-      if type -q iris; and not set -q HERDR_ENV
+      if type -q iris
           iris init fish | source
       end
     '';
@@ -183,12 +177,6 @@ in
   };
 
   programs.starship.enableFishIntegration = true;
-
-  programs.zellij = {
-    enable = true;
-    enableFishIntegration = false;
-    package = pkgs-unstable.zellij;
-  };
 
   programs.zoxide = {
     enable = true;

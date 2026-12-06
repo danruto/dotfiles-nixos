@@ -6,7 +6,6 @@
   imports = [
     ../shared.nix
     ../../user/apps/ai/llm.nix
-    # ../../user/apps/ai/paseo.nix
     ../../user/shell/sh.nix
     ../../user/shell/tui.nix
     ../../user/apps/git/git.nix
@@ -55,16 +54,6 @@
     memory_usage.threshold = -1;
   };
 
-  programs.git.includes = lib.mkAfter [
-    {
-      condition = "gitdir:~/dev/nearmap/";
-      contents = {
-        commit.gpgSign = true;
-        user.signingKey = "FA2B29F4047C076F";
-        user.email = "1270619+danruto@users.noreply.github.com";
-      };
-    }
-  ];
 
   fonts.fontconfig.enable = true;
   home.packages = with pkgs; [

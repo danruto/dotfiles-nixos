@@ -1,5 +1,7 @@
-{ config, lib, pkgs, pkgs-unstable, herdr, osConfig, ... }:
-
+{ config, lib, pkgs, pkgs-unstable, osConfig, ... }:
+let
+  hc = pkgs.callPackage ../../user/apps/terminal/herdr-core.nix { };
+in
 {
   home.username = "danruto";
   home.homeDirectory = "/home/danruto";
@@ -81,14 +83,16 @@
       ExecStart = "${pkgs.writeShellApplication {
         name = "agent-awake";
         runtimeInputs = [
-          herdr.packages.${pkgs.stdenv.hostPlatform.system}.default
+          hc
           pkgs.jq
+          pkgs.procps
           pkgs.systemd
         ];
         text = ''
           pid=""
           while :; do
-            if herdr agent list 2>/dev/null | jq -e '.result.agents | any(.agent_status == "working")' >/dev/null; then
+            if pgrep -u "$(id -u)" -f 'herdr-core serve' >/dev/null \
+              && hc ls --json 2>/dev/null | jq -e '.terminals | any(.status == "working")' >/dev/null; then
               if [ -z "$pid" ]; then
                 systemd-inhibit --what=idle --who=agent-awake --why="AI agent working" sleep infinity &
                 pid=$!

@@ -28,7 +28,6 @@ let
     television
     wrkflw
     lfk
-    mdfried
   ] ++ lib.optionals pkgs-unstable.stdenv.hostPlatform.isLinux [
   ];
 in
@@ -52,7 +51,6 @@ in
 
   imports = [
     ./cull.nix
-    ./oz.nix
   ];
 
   programs.bat.enable = true;

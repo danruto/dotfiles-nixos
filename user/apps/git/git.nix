@@ -39,59 +39,10 @@ in
     };
     includes = [
       {
-        condition = "gitdir:~/dev/human/";
-        contents = {
-          user = {
-            name = name;
-            email = "danny@hellohuman.com.au";
-          };
-        };
-      }
-      {
-        condition = "gitdir:~/dev/pixelbrush/";
-        contents = {
-          user = {
-            name = name;
-            email = "danny@pixelbru.sh";
-          };
-        };
-      }
-      {
-        condition = "gitdir:~/dev/terem/";
-        contents = {
-          user = {
-            name = name;
-            email = "danny.sok@terem.com.au";
-          };
-        };
-      }
-      {
         condition = "gitdir:~/dev/nearmap/";
         contents = {
-          user = {
-            name = name;
-            email = "1270619+danruto@users.noreply.github.com";
-            signingKey = "FA2B29F4047C076F";
-          };
+          user.signingKey = "FA2B29F4047C076F";
           commit.gpgSign = true;
-        };
-      }
-      {
-        condition = "gitdir:/mnt/utm/nearmap/";
-        contents = {
-          user = {
-            name = name;
-            email = "1270619+danruto@users.noreply.github.com";
-          };
-        };
-      }
-      {
-        condition = "gitdir:~/dev/zeroone/";
-        contents = {
-          user = {
-            name = name;
-            email = "1270619+danruto@users.noreply.github.com";
-          };
         };
       }
     ];

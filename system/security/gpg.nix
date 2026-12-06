@@ -4,7 +4,7 @@ let
   # gpg-agent only caches passphrases in memory, so an encrypted SSH key is
   # re-prompted after any cache flush or agent restart. The dsok-pb passphrase
   # is kept in ~/.ssh/dsok-pb.pass (0600, created by hand, not managed here);
-  # this presets it into the agent at login so background callers (herdr's SSH
+  # this presets it into the agent at login so background callers (hc's SSH
   # machines, agent shells with no tty) never hit a pinentry they cannot answer.
   presetSshPassphrase = pkgs.writeShellScript "gpg-preset-ssh-passphrase" ''
     set -eu

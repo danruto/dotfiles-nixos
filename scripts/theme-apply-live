@@ -8,8 +8,6 @@
 #   dms       - restarted (bar flickers ~1s, windows untouched)
 #   kitty     - SIGUSR1 reloads config in running windows
 #   foot      - cannot reload config; running windows repainted via OSC escapes
-#   ghostty   - SIGUSR2 reloads config in running windows
-#   herdr     - `herdr server reload-config` when a server is running
 #   pi        - watches ~/.pi/agent/themes/, reloads the active theme in place
 #   claude    - watches ~/.claude/themes/, reloads the active theme in place
 #   fish/starship - picked up by new processes/prompts
@@ -85,32 +83,9 @@ if [ -r "$osc_file" ]; then
   [ "$painted" -gt 0 ] && say "foot repainted ($painted window(s))"
 fi
 
-# Ghostty reloads its config on SIGUSR2. The Nix wrapper execs .ghostty-wrapped,
-# so the process comm is ".ghostty-wrappe", not "ghostty" -- match on the exe.
-for pid in $(pgrep -f 'bin/ghostty' 2>/dev/null || true); do
-  exe="$(readlink "/proc/$pid/exe" 2>/dev/null || true)"
-  case "$exe" in
-    *ghostty*)
-      kill -USR2 "$pid" 2>/dev/null && say "ghostty reloaded"
-      ;;
-  esac
-done
-
 # bat compiles its themes into a cache; rebuild it after the theme file changes.
 if command -v bat >/dev/null 2>&1; then
   bat cache --build >/dev/null 2>&1 && say "bat cache rebuilt" || true
-fi
-
-# herdr reads the palette from its config.toml (rendered into a marker block by
-# scripts/theme-render) and reloads it over the socket API. SIGUSR2 is ghostty's
-# signal, not herdr's, so it needs an explicit nudge.
-if command -v herdr >/dev/null 2>&1 &&
-  herdr status server 2>/dev/null | grep -q '^status: running'; then
-  if herdr server reload-config >/dev/null 2>&1; then
-    say "herdr reloaded"
-  else
-    say "herdr running but reload failed"
-  fi
 fi
 
 # libadwaita/GNOME apps (Nautilus, ...) only accept a named accent + scheme.

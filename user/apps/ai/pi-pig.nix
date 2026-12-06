@@ -7,12 +7,6 @@ let
   goVersion = "1.27.4";
   upstreamRevision = "3a5a35ae8ae17f89288fbcc2fc5ed3397357e7ee";
   platforms = [ "x86_64-linux" "aarch64-linux" "aarch64-darwin" ];
-  # herdr-pig v0.2.1, Apache-2.0. Loaded only by PiG via llm.nix's home.file.
-  herdrExtension = fetchurl {
-    name = "herdr-pig-agent-state-0.2.1.ts";
-    url = "https://raw.githubusercontent.com/Hai-Fai-Solutions/herdr-pig/3ec680471e8282e0a8a64545781069f822c0c212/extensions/herdr-agent-state.ts";
-    hash = "sha256-CYiy0xLsiFe9qSqBMKchaV6iWecrPgQ+8y8C3bARdBE=";
-  };
 in
 assert lib.assertMsg (go.version == goVersion) "PiG ${version} requires Go ${goVersion}, but nixpkgs supplies ${go.version}";
 buildGoModule {
@@ -60,8 +54,6 @@ buildGoModule {
       -count=1 -timeout=180s
     runHook postCheck
   '';
-
-  passthru = { inherit herdrExtension; };
 
   # Keep credentials, sessions and installed packages separate from Pi.
 

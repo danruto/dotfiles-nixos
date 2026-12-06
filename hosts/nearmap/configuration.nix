@@ -18,7 +18,7 @@
       "gnu-sed"
     ];
     # Only fonts are declared here now — everything else (figma, raycast,
-    # rectangle, obs, ghostty, aerospace, ...) is installed but left
+    # rectangle, obs, aerospace, ...) is installed but left
     # unmanaged. onActivation.cleanup defaults to "none", so undeclared
     # packages are never uninstalled.
     casks = [

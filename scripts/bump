@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Bump the hand-pinned upstream packages (version + hashes) in place.
 # Usage: scripts/bump [pkg ...]   (no args = all)
-# Packages: claude-code tokscale pi pig opencode revdiff hunk herdr-core herdr-app command-code
+# Packages: claude-code tokscale pi pig opencode hunk herdr-core herdr-app
 set -euo pipefail
 root=$(cd "$(dirname "$0")/.." && pwd)
 llm=$root/user/apps/ai/llm.nix
@@ -80,11 +80,6 @@ ghbump() { # file block repo attr url-template asset...
     nixset "$f" "$block" "$attr" $((++i)) "$(sri "$h")"
   done
   echo "$repo -> $v"
-}
-bump_revdiff() {
-  ghbump "$llm" revdiff umputun/revdiff hash \
-    'https://github.com/umputun/revdiff/releases/download/v{v}/revdiff_{v}_{a}.tar.gz' \
-    linux_amd64 linux_arm64 darwin_amd64 darwin_arm64
 }
 bump_hunk() {
   ghbump "$hunknix" - modem-dev/hunk sha256 \
@@ -175,8 +170,6 @@ bump_pig() (
   echo "pig -> $v (build and package checks passed)"
 )
 
-bump_command-code() { "$root/user/apps/ai/bump-command-code.sh"; }
-
 pkgs=("$@")
-[ ${#pkgs[@]} -eq 0 ] && pkgs=(claude-code tokscale pi pig opencode revdiff hunk herdr-core herdr-app command-code)
+[ ${#pkgs[@]} -eq 0 ] && pkgs=(claude-code tokscale pi pig opencode hunk herdr-core herdr-app)
 for p in "${pkgs[@]}"; do "bump_$p"; done

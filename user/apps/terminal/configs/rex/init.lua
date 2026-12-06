@@ -1,4 +1,4 @@
--- Rex config — herdr-style keys and navigation, mirroring configs/herdr/config.toml.
+-- Rex config — herdr-style keys and navigation.
 -- Rex draws its sidebar natively, so this can't restyle it. It covers what Lua
 -- can reach: herdr's keymap, splits that open where the focused pane is (ssh
 -- included), a priority-sorted agent jump, and an accordion session list.

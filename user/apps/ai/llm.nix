@@ -20,7 +20,6 @@ let
   }));
   piAgentDirs = [ ".pi/agent" ".pig/agent" ];
   dsh = pkgs-unstable.callPackage ./dsh.nix { };
-  command-code = pkgs-unstable.callPackage ./command-code.nix { };
 
   # nixpkgs-master fetches zstd-compressed binaries; take checksums from
   # https://downloads.claude.ai/claude-code-releases/<version>/manifest.zst.json
@@ -39,7 +38,7 @@ let
   # Load pb straight from the live checkout instead of the pb-skills marketplace,
   # whose installed copy is a stale snapshot under <config dir>/plugins/cache.
   # Wrapping the binary (not a fish function) covers every launcher: claude,
-  # claude-healix, claude-nm and herdr. The flag is accepted before subcommands,
+  # claude-healix and claude-nm. The flag is accepted before subcommands,
   # and a missing dir on hosts without the checkout is ignored.
   claude-code = pkgs.symlinkJoin {
     name = "claude-code-${claude-code-unwrapped.version}";
@@ -131,38 +130,6 @@ let
       };
     };
 
-  revdiff =
-    let
-      version = "1.15.0";
-      sources = {
-        "x86_64-linux" = { suffix = "linux_amd64"; hash = "sha256-0r/N61vRQBHUh9V9TJ3AYaLF5vvalliqRjbz6qOu++g="; };
-        "aarch64-linux" = { suffix = "linux_arm64"; hash = "sha256-JQFdp+0vNMvwS1QwE/U0W23jbFt8nlOrp5MeVKq8v04="; };
-        "x86_64-darwin" = { suffix = "darwin_amd64"; hash = "sha256-EcsioSaTNZ4nUNMAVmfRdixBxehqBjrnVQlZi2vSKy8="; };
-        "aarch64-darwin" = { suffix = "darwin_arm64"; hash = "sha256-VucwDr9bD4mWDATMG31jkm7NrbMe+7uLrpHzl3tQe98="; };
-      };
-      target = sources.${pkgs.stdenv.hostPlatform.system};
-    in
-    pkgs.stdenvNoCC.mkDerivation {
-      pname = "revdiff";
-      inherit version;
-      src = pkgs.fetchurl {
-        url = "https://github.com/umputun/revdiff/releases/download/v${version}/revdiff_${version}_${target.suffix}.tar.gz";
-        inherit (target) hash;
-      };
-      nativeBuildInputs = pkgs.lib.optional pkgs.stdenv.hostPlatform.isLinux pkgs.autoPatchelfHook;
-      sourceRoot = ".";
-      installPhase = ''
-        runHook preInstall
-        install -Dm755 revdiff $out/bin/revdiff
-        runHook postInstall
-      '';
-      meta = {
-        description = "TUI for reviewing diffs, files, and documents with inline annotations";
-        homepage = "https://revdiff.com";
-        platforms = builtins.attrNames sources;
-      };
-    };
-
   aiConfigs = "${config.home.homeDirectory}/dotfiles-nixos/user/apps/ai/configs";
 
   # Both Claude Code subscriptions share one config set: ~/.claude (default) and
@@ -173,14 +140,12 @@ in
   home.packages = (with pkgs-unstable; [
     # opencode
     sox # voice for cc
-    revdiff
     # gemini-cli
     # codex
     # nur.repos.charmbracelet.crush
   ]) ++ [
     dsh
     tokscale
-    command-code
     claude-code
     opencode
     pkgs-unstable.codex
@@ -193,7 +158,7 @@ in
   ];
 
   # CLAUDE.md, the subagent statusline script and settings.json are out-of-store symlinks
-  # to the live working tree (like herdr's config.toml) so edits — including
+  # to the live working tree so edits — including
   # Claude Code's own writes to settings.json — land directly in this repo
   # without a redeploy. Both subscription dirs in `claudeDirs` get the same set,
   # so there is nothing to hand-copy between them. Assumes the repo is checked
@@ -227,9 +192,7 @@ in
       "${dir}/AGENTS.md".source =
         config.lib.file.mkOutOfStoreSymlink "${aiConfigs}/CLAUDE.md";
     })
-    piAgentDirs)) // lib.optionalAttrs (piEnabled && lib.meta.availableOn pkgs.stdenv.hostPlatform pi-pig) {
-    ".pig/agent/extensions/herdr-pig-agent-state.ts".source = pi-pig.herdrExtension;
-  };
+    piAgentDirs));
 
   # settings.json can't go through home.file/mkOutOfStoreSymlink: that routes the
   # link through the read-only home-manager-files store dir, and Claude Code
@@ -305,21 +268,4 @@ in
     run ln -sfn "${config.home.homeDirectory}/.pi/agent/themes" \
       "${config.home.homeDirectory}/.pig/agent/themes"
   '');
-
-  # Command Code's global taste (~/.commandcode/taste) is a writable tree that
-  # the learning system rewrites in place, so use a direct out-of-store symlink
-  # (same rationale as Claude's settings above) pointing at the tracked copy in
-  # this repo. Project-level .commandcode/ stays gitignored. rm + ln (instead of
-  # ln -sfn alone) so a pre-existing real dir — e.g. one created by an older
-  # command-code version before this link existed — gets replaced rather than
-  # linked into.
-  home.activation.commandcodeTasteLink = lib.hm.dag.entryAfter [ "writeBoundary" ] ''
-    tasteRepo="${config.home.homeDirectory}/dotfiles-nixos/user/apps/ai/configs/taste"
-    tasteTarget="${config.home.homeDirectory}/.commandcode/taste"
-    run mkdir -p "${config.home.homeDirectory}/.commandcode"
-    if [ -e "$tasteTarget" ] && [ ! -L "$tasteTarget" ]; then
-      run rm -rf "$tasteTarget"
-    fi
-    run ln -sfn "$tasteRepo" "$tasteTarget"
-  '';
 }

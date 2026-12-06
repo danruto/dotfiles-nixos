@@ -1,6 +1,6 @@
 {
   # Override the profile for this machine
-  profile = "framework"; # Change to "wsl", "work", "vm", etc.
+  profile = "mf285"; # Change to "wsl", "work", "vm", etc.
 
   # Optional: Override other settings as needed per machine
   # hostname = "my-machine";

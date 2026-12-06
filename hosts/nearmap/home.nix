@@ -13,7 +13,7 @@ in
   # Dev work happens in the VM, so this host keeps only the terminal spine:
   # shell, git, ssh, editors, and the tooling needed to edit this repo.
   # Deliberately not imported (see below for what each dropped):
-  #   ../shared.nix          - ghostty/zellij/herdr configs are hand-managed now
+  #   ../shared.nix          - hc and starship are hand-managed here
   #   user/shell/tui.nix     - cli grab-bag; rg/lfk already come from brew
   #   user/apps/fileman/yazi.nix
   #   user/apps/terminal/curl.nix

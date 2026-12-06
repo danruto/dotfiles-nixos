@@ -1,4 +1,8 @@
-{ config, pkgs, pkgs-unstable, herdr, ... }: {
+{ config, pkgs, pkgs-unstable, ... }:
+let
+  hc = pkgs.callPackage ../../user/apps/terminal/herdr-core.nix { };
+in
+{
 
   home.username = "danruto";
   home.homeDirectory = "/home/danruto";
@@ -30,7 +34,6 @@
     ../../user/wm/niri/niri.nix
     ../../user/apps/ai/llm.nix
     # ../../user/apps/ai/lmstudio.nix
-    # ../../user/apps/browser/brave.nix
     ../../user/apps/browser/ff.nix
     # ../../user/apps/fileman/thunar.nix
     ../../user/apps/fileman/cosmic.nix
@@ -78,20 +81,21 @@
   # Enable automatic start/restart of systemd user services
   systemd.user.startServices = "sd-switch";
 
-  # Blocks logind's IdleAction (system/hardware/power.nix) while any herdr agent
-  # pane reports "working". herdr's own claude/pi/opencode hooks set that state.
-  # The inhibitor is held continuously, not re-taken per poll: logind only
-  # checks at IdleActionSec intervals, so a gap at that instant would suspend.
+  # Blocks logind's IdleAction (system/hardware/power.nix) while any hc agent
+  # terminal reports "working". The inhibitor is held continuously, not
+  # re-taken per poll: logind only checks at IdleActionSec intervals, so a gap
+  # at that instant would suspend.
   systemd.user.services.agent-awake = {
     Unit.Description = "Keep the PC awake while an AI agent is working";
     Service = {
       ExecStart = "${pkgs.writeShellApplication {
         name = "agent-awake";
-        runtimeInputs = [ herdr.packages.${pkgs.stdenv.hostPlatform.system}.default pkgs.jq pkgs.systemd ];
+        runtimeInputs = [ hc pkgs.jq pkgs.procps pkgs.systemd ];
         text = ''
           pid=""
           while :; do
-            if herdr agent list 2>/dev/null | jq -e '.result.agents | any(.agent_status == "working")' >/dev/null; then
+            if pgrep -u "$(id -u)" -f 'herdr-core serve' >/dev/null \
+              && hc ls --json 2>/dev/null | jq -e '.terminals | any(.status == "working")' >/dev/null; then
               if [ -z "$pid" ]; then
                 systemd-inhibit --what=idle --who=agent-awake --why="AI agent working" sleep infinity &
                 pid=$!

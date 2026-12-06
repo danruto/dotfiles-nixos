@@ -1,4 +1,4 @@
-{ lib, pkgs, username, hostname, timezone, locale, nixos-hardware, ghostty, ... }:
+{ lib, pkgs, username, hostname, timezone, locale, nixos-hardware, ... }:
 
 with lib;
 {
@@ -144,7 +144,6 @@ with lib;
     home-manager
     starship
     powertop
-    ghostty.packages.${pkgs.stdenv.hostPlatform.system}.default
   ];
 
   environment.shells = [ pkgs.fish ];

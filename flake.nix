@@ -36,24 +36,8 @@
         inherit (inputs)
           blocklist-hosts neovim-nightly-overlay wanderer fff
           nixos-wsl niri mango nixos-hardware
-          helium dms dms-plugin-diskusage helix helix-fork ghostty
+          helium dms dms-plugin-diskusage helix helix-fork
           rex;
-
-        # Since gcc 16, ld.bfd rejects the debug relocations in libghostty-vt's
-        # zig-built compiler_rt.o ("undefined reference to `no symbol'"); lld accepts them.
-        herdr = inputs.herdr // {
-          packages = lib.mapAttrs
-            (system: ps: ps // {
-              default =
-                if lib.hasSuffix "linux" system
-                then ps.default.overrideAttrs (old: {
-                  nativeBuildInputs = old.nativeBuildInputs ++ [ pkgsBySystem.${system}.pkgs-unstable.lld ];
-                  env = old.env // { RUSTFLAGS = "-Clink-arg=-fuse-ld=lld"; };
-                })
-                else ps.default;
-            })
-            inputs.herdr.packages;
-        };
       };
 
       mkSystem = import ./lib/mkSystem.nix {
@@ -174,15 +158,6 @@
 
     fff = {
       url = "github:dmtrKovalenko/fff";
-      inputs.nixpkgs.follows = "nixpkgs-unstable";
-    };
-
-    # ghostty tip (upstream pins its own nixpkgs for the zig toolchain)
-    ghostty.url = "github:ghostty-org/ghostty";
-
-    # zellij alternative focused on AI agent work
-    herdr = {
-      url = "github:ogulcancelik/herdr/v0.9.5";
       inputs.nixpkgs.follows = "nixpkgs-unstable";
     };
 

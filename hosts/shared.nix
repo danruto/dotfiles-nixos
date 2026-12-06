@@ -1,8 +1,6 @@
 { ... }: {
   imports = [
-    ../user/apps/terminal/ghostty.nix
-    ../user/apps/terminal/zellij.nix
-    ../user/apps/terminal/herdr.nix
+    ../user/apps/terminal/hc.nix
     ../system/apps/starship.nix
   ];
 
