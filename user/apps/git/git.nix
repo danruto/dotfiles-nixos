@@ -30,14 +30,14 @@ in
       user.email = email;
       core.pager = "${hunk}/bin/hunk pager";
       alias.hd = "diff";
-      # Agent-rewritten files (see .gitattributes): keep the local copy on merge
-      # instead of conflicting on every pull.
       # Tools reorder keys in these files; sorting on commit hides order-only churn.
       filter.jsonsort = {
         clean = "${pkgs.jq}/bin/jq -S .";
         smudge = "cat";
       };
       merge.autoStash = true;
+      # Agent-rewritten files (see .gitattributes): keep the local copy on merge
+      # instead of conflicting on every pull.
       merge."keep-local" = {
         name = "keep the local version";
         driver = "true";
