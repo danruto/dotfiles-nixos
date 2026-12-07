@@ -9,7 +9,7 @@
     }@inputs:
     let
       lib = nixpkgs.lib;
-      systems = [ "x86_64-linux" "aarch64-linux" "aarch64-darwin" "x86_64-darwin" ];
+      systems = [ "x86_64-linux" "aarch64-linux" "aarch64-darwin" ];
 
       overlays = import ./lib/overlays.nix;
 
@@ -78,9 +78,7 @@
 
       darwinConfigurations = {
         work2 = mkSystem { hostname = "work2"; system = "aarch64-darwin"; platform = "darwin"; };
-        work2-x86 = mkSystem { hostname = "work2"; system = "x86_64-darwin"; platform = "darwin"; };
         nearmap = mkSystem { hostname = "nearmap"; system = "aarch64-darwin"; platform = "darwin"; username = "danny.sok"; };
-        nearmap-x86 = mkSystem { hostname = "nearmap"; system = "x86_64-darwin"; platform = "darwin"; username = "danny.sok"; };
       };
 
       homeConfigurations = {
