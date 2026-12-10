@@ -23,7 +23,6 @@ in
     ../../user/apps/terminal/rex-sync.nix
     ../../user/wm/niri/niri.nix
     ../../user/apps/ai/llm.nix
-    ../../user/apps/browser/ff.nix
     ../../user/apps/fileman/elio.nix
     ../../user/apps/gui/gui.nix
     ../../user/apps/networking/wireguard.nix

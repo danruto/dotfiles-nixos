@@ -56,7 +56,6 @@
         "niri/window" = {
           "format" = "{}";
           "rewrite" = {
-            "(.*) - Ablaze Floorp" = "🌎 $1";
           };
         };
 

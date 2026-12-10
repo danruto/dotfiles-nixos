@@ -34,7 +34,6 @@ in
     ../../user/wm/niri/niri.nix
     ../../user/apps/ai/llm.nix
     # ../../user/apps/ai/lmstudio.nix
-    ../../user/apps/browser/ff.nix
     # ../../user/apps/fileman/thunar.nix
     ../../user/apps/fileman/cosmic.nix
     ../../user/apps/fileman/yazi.nix

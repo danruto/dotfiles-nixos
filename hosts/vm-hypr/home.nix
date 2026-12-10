@@ -26,7 +26,6 @@
     ../../user/apps/terminal/myvim.nix
     ../../user/apps/terminal/kitty.nix
     ../../user/apps/terminal/foot.nix
-    ../../user/apps/browser/ff.nix
     ../../user/apps/fileman/cosmic.nix
     ../../user/apps/fileman/yazi.nix
     ../../user/apps/networking/ssh.nix

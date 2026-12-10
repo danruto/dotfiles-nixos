@@ -42,7 +42,6 @@
     starship
     wget
 
-    floorp
     vscode-langservers-extracted
   ];
 

@@ -30,7 +30,6 @@
       # "docker"
       "figma"
       # "firefox"
-      "floorp"
       "font-d2coding"
       "font-departure-mono"
       "font-jetbrains-mono-nerd-font"

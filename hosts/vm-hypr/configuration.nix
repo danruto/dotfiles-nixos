@@ -9,6 +9,7 @@ with lib;
   imports =
     [
       ./hardware-configuration.nix
+      ../../user/apps/browser/helium.nix
       ../../system/security/gpg.nix
       ../../system/wm/hyprland.nix
       ../../system/wm/fonts.nix
