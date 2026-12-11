@@ -36,6 +36,8 @@ in
         smudge = "cat";
       };
       merge.autoStash = true;
+      pull.rebase = true;
+      rebase.autoStash = true;
       # Agent-rewritten files (see .gitattributes): keep the local copy on merge
       # instead of conflicting on every pull.
       merge."keep-local" = {

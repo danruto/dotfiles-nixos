@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Bump the hand-pinned upstream packages (version + hashes) in place.
 # Usage: scripts/bump [pkg ...]   (no args = all)
-# Packages: claude-code tokscale pi pig opencode hunk herdr-core herdr-app
+# Packages: claude-code tokscale pi pig opencode antigravity hunk herdr-core herdr-app
 set -euo pipefail
 root=$(cd "$(dirname "$0")/.." && pwd)
 llm=$root/user/apps/ai/llm.nix
@@ -65,6 +65,27 @@ bump_tokscale() {
 bump_opencode() {
   npmbump opencode '@opencode/cli-%s' "$(npmget @opencode/cli latest version)" \
     linux-x64 linux-arm64 darwin-x64 darwin-arm64
+}
+
+# Antigravity publishes one manifest per platform ({version, url, sha512 hex}),
+# in the nix file's order: x86_64-linux, aarch64-linux, x86_64-darwin, aarch64-darwin.
+bump_antigravity() {
+  local base=https://antigravity-cli-auto-updater-974169037036.us-central1.run.app/manifests
+  local v="" m i=0 p ms=()
+  for p in linux_amd64 linux_arm64 darwin_amd64 darwin_arm64; do
+    m=$(curl -sf "$base/$p.json")
+    : "${v:=$(jq -er .version <<<"$m")}"
+    [ "$(jq -er .version <<<"$m")" = "$v" ] ||
+      { echo "antigravity: manifests disagree on version" >&2; return 1; }
+    ms+=("$m")
+  done
+  [ "$v" = "$(nixget "$llm" antigravity version 1)" ] && { echo "antigravity: already $v"; return; }
+  nixset "$llm" antigravity version 1 "$v"
+  for m in "${ms[@]}"; do
+    nixset "$llm" antigravity url $((++i)) "$(jq -er .url <<<"$m")"
+    nixset "$llm" antigravity hash $i "$(nix hash convert --hash-algo sha512 --to sri "$(jq -er .sha512 <<<"$m")")"
+  done
+  echo "antigravity -> $v"
 }
 
 # GitHub-release packages: one prebuilt tarball per platform, hash is its sha256.
@@ -171,5 +192,5 @@ bump_pig() (
 )
 
 pkgs=("$@")
-[ ${#pkgs[@]} -eq 0 ] && pkgs=(claude-code tokscale pi pig opencode hunk herdr-core herdr-app)
+[ ${#pkgs[@]} -eq 0 ] && pkgs=(claude-code tokscale pi pig opencode antigravity hunk herdr-core herdr-app)
 for p in "${pkgs[@]}"; do "bump_$p"; done

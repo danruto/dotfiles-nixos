@@ -131,6 +131,37 @@ let
       };
     };
 
+  # Antigravity CLI (agy) ships as one prebuilt tarball per platform, listed in
+  # per-platform manifests whose URLs carry a build id, so each URL is pinned
+  # whole. Bump with `scripts/bump antigravity`. Its self-updater cannot write
+  # to the store, so updates only come through the pin.
+  antigravity =
+    let
+      version = "1.5.29";
+      sources = {
+        "x86_64-linux" = { url = "https://storage.googleapis.com/antigravity-public/antigravity-cli/1.5.29-4984632496750592/linux-x64/cli_linux_x64.tar.gz"; hash = "sha512-wajaovuop+A9IoHFJL9I/4922D2Pkbjdok2WOLkT7tPJioO8ey0+RsooXOkIvDY6wNBDMqN7U/+iS6uYn4ksJg=="; };
+        "aarch64-linux" = { url = "https://storage.googleapis.com/antigravity-public/antigravity-cli/1.5.29-4984632496750592/linux-arm/cli_linux_arm64.tar.gz"; hash = "sha512-BA+9yp+LqslXROA9WGEil0WGHWlO9ZxcUtJLn8Qw4x+Z86NV3rrIaS3eip8mDiqFhCyWEdDfTcUs+SFJs+wbOw=="; };
+        "x86_64-darwin" = { url = "https://storage.googleapis.com/antigravity-public/antigravity-cli/1.5.29-4984632496750592/darwin-x64/cli_mac_x64.tar.gz"; hash = "sha512-OFIO3CG+0OClgoURzkD4WL61CyPwQt0Ru64D1tkS1Kow3qbrqRAeAq0AXIwtZnANS2sSKc+aESce+HVpR+mnYw=="; };
+        "aarch64-darwin" = { url = "https://storage.googleapis.com/antigravity-public/antigravity-cli/1.5.29-4984632496750592/darwin-arm/cli_mac_arm64.tar.gz"; hash = "sha512-Ji8uqt2Xq/J9J6MTJAyDoFF56hkEyFq5RU2MDaE+xP9dxA19Hgzn6hWIBcjBxcasV7VzYRmdEfTs5hiyPaWQtQ=="; };
+      };
+      target = sources.${pkgs.stdenv.hostPlatform.system};
+    in
+    pkgs.stdenvNoCC.mkDerivation {
+      pname = "antigravity-cli";
+      inherit version;
+      src = pkgs.fetchurl { inherit (target) url hash; };
+      sourceRoot = ".";
+      nativeBuildInputs = pkgs.lib.optional pkgs.stdenv.hostPlatform.isLinux pkgs.autoPatchelfHook;
+      installPhase = "install -Dm755 antigravity $out/bin/agy";
+      dontStrip = true;
+      meta = {
+        description = "Google Antigravity agent for the terminal";
+        homepage = "https://antigravity.google";
+        platforms = builtins.attrNames sources;
+        mainProgram = "agy";
+      };
+    };
+
   aiConfigs = "${config.home.homeDirectory}/dotfiles-nixos/user/apps/ai/configs";
 
   # Both Claude Code subscriptions share one config set: ~/.claude (default) and
@@ -149,6 +180,7 @@ in
     tokscale
     claude-code
     opencode
+    antigravity
     pkgs-unstable.codex
     fff-mcp # on PATH so Claude/Pi MCP configs can reference `fff-mcp` by name
   ] ++ lib.optionals piEnabled [
