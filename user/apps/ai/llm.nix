@@ -20,6 +20,7 @@ let
   }));
   piAgentDirs = [ ".pi/agent" ".pig/agent" ];
   dsh = pkgs-unstable.callPackage ./dsh.nix { };
+  genui = pkgs.callPackage ./genui { };
 
   # nixpkgs-master fetches zstd-compressed binaries; take checksums from
   # https://downloads.claude.ai/claude-code-releases/<version>/manifest.zst.json
@@ -47,7 +48,8 @@ let
     postBuild = ''
       wrapProgram $out/bin/claude \
         --add-flags "--plugin-dir ${config.home.homeDirectory}/dev/pixelbrush/pb-skills/plugins/pb" \
-        --add-flags "--plugin-dir ${aiConfigs}/mods/statusbar"
+        --add-flags "--plugin-dir ${aiConfigs}/mods/statusbar" \
+        --add-flags "--plugin-dir ${config.home.homeDirectory}/dotfiles-nixos/user/apps/ai/genui/plugin"
     '';
     inherit (claude-code-unwrapped) meta;
   };
@@ -145,6 +147,7 @@ in
     # nur.repos.charmbracelet.crush
   ]) ++ [
     dsh
+    genui
     tokscale
     claude-code
     opencode

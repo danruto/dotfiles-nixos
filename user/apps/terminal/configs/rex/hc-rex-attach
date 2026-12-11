@@ -6,7 +6,8 @@
 hc=$1
 t=$2
 while :; do
-  s=$("$hc" get "$t" --json 2>/dev/null)
+  # hc prints errors, not_found included, on stderr.
+  s=$("$hc" get "$t" --json 2>&1)
   case $s in
     *'"state":"live"'*) "$hc" attach --history 2000 "$t" || sleep 1 ;;
     *'"state":"finished"'* | *'"kind":"not_found"'*) exit 0 ;;

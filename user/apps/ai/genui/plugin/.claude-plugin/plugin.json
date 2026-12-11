@@ -1,0 +1,5 @@
+{
+  "name": "genui",
+  "description": "Show data as a terminal UI in a Rex pane, from a json-render spec",
+  "version": "0.1.0"
+}
