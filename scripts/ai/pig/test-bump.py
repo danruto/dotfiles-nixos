@@ -23,7 +23,12 @@ args = sys.argv[1:]
 with open(os.environ["CALLS"], "a") as log:
     log.write(json.dumps([name, *args]) + "\n")
 if name == "gh":
-    print(os.environ["RELEASE"] if args[0] == "release" else "a" * 40)
+    if args[0] == "release":
+        print(os.environ["RELEASE"])
+    elif any(arg.startswith("repos/MichaelKinsy/PiG/contents/.go-version") for arg in args):
+        print(os.environ["GO_VERSION"])
+    else:
+        print("a" * 40)
 elif name == "nix-prefetch-url":
     print("source-hash")
 elif args[:2] == ["hash", "convert"]:
@@ -70,6 +75,7 @@ class BumpPigTests(unittest.TestCase):
         version_match = re.search(r'  version = "([^"]+)";', self.original)
         assert version_match is not None
         self.current_version = version_match.group(1)
+        self.current_go = re.search(r'  goVersion = "([^"]+)";', self.original).group(1)
         self.bin = self.root / "bin"
         self.bin.mkdir()
         for name in ("gh", "nix-prefetch-url", "nix"):
@@ -78,9 +84,10 @@ class BumpPigTests(unittest.TestCase):
             mock.chmod(0o755)
         self.calls = self.root / "calls.jsonl"
 
-    def run_bump(self, mode="success", release="v999.0.0"):
+    def run_bump(self, mode="success", release="v999.0.0", go_version=None):
         env = dict(os.environ, PATH=f"{self.bin}:{os.environ['PATH']}",
-                   CALLS=str(self.calls), MODE=mode, RELEASE=release)
+                   CALLS=str(self.calls), MODE=mode, RELEASE=release,
+                   GO_VERSION=go_version or self.current_go)
         result = subprocess.run(["bash", str(self.root / "scripts/bump"), "pig"],
                                 env=env, capture_output=True, text=True, check=False)
         try:
@@ -110,6 +117,14 @@ class BumpPigTests(unittest.TestCase):
         self.assertIn("modulesOnly", builds[0])
         candidate = Path(builds[0][builds[0].index("package") + 1])
         self.assertFalse(candidate.parent.exists(), "temporary package was not removed")
+
+    def test_go_pin_follows_upstream(self):
+        result, calls = self.run_bump(go_version="9.9.9")
+        self.assertEqual(result.returncode, 0, result.stderr)
+        text = self.package.read_text()
+        self.assertIn('goVersion = "9.9.9";', text)
+        self.assertIn(f'goSrcHash = "{SOURCE_HASH}";', text)
+        self.assertIn(["nix-prefetch-url", "https://go.dev/dl/go9.9.9.src.tar.gz"], calls)
 
     def test_failures_leave_package_unchanged(self):
         for mode in ("module-failure", "ambiguous-hashes", "unexpected-success", "build-failure"):

@@ -25,12 +25,12 @@ let
   # https://downloads.claude.ai/claude-code-releases/<version>/manifest.zst.json
   claude-code-unwrapped = pkgs-master.claude-code.override {
     manifest = {
-      version = "2.1.341";
+      version = "2.1.346";
       platforms = {
-        "darwin-arm64" = { binary = "claude.zst"; checksum = "77e13bec79c0ab6265389f7c56b27b1fc4384244f9a7876c7c33d3fc07c251dc"; };
-        "darwin-x64" = { binary = "claude.zst"; checksum = "1ad9c6bbcd7001fec8491c5487d5c02560edb276b3df4af8b9b89a04e9e8015e"; };
-        "linux-arm64" = { binary = "claude.zst"; checksum = "e7277c7bb641f4a20e57f0699adb9d2aa87af43ef18df8864807cb6ac4f5faaf"; };
-        "linux-x64" = { binary = "claude.zst"; checksum = "bfcf0b208db6a2bc6d689119405f2d6c7f33eacbc205e3cd61793f0f613cbb8d"; };
+        "darwin-arm64" = { binary = "claude.zst"; checksum = "c9458c623c8ed12e01f97fd75e7bacb5e401a624b7da2ede0c346e44d30541a3"; };
+        "darwin-x64" = { binary = "claude.zst"; checksum = "dd96b243c25703ceb0368a64b1e8f9c97b94c3a0c3f8793c5ed368f12a0ad810"; };
+        "linux-arm64" = { binary = "claude.zst"; checksum = "051e9b4128d7d97658950b0a9d0f86d9dafdfa202c2c2cd9442cae1dbbfa9b1a"; };
+        "linux-x64" = { binary = "claude.zst"; checksum = "1f7663578db0a763a9cc295f4176fdcf9c680c019345f4925a77e35f43a3553e"; };
       };
     };
   };
@@ -137,12 +137,12 @@ let
   # to the store, so updates only come through the pin.
   antigravity =
     let
-      version = "1.5.29";
+      version = "1.5.30";
       sources = {
-        "x86_64-linux" = { url = "https://storage.googleapis.com/antigravity-public/antigravity-cli/1.5.29-4984632496750592/linux-x64/cli_linux_x64.tar.gz"; hash = "sha512-wajaovuop+A9IoHFJL9I/4922D2Pkbjdok2WOLkT7tPJioO8ey0+RsooXOkIvDY6wNBDMqN7U/+iS6uYn4ksJg=="; };
-        "aarch64-linux" = { url = "https://storage.googleapis.com/antigravity-public/antigravity-cli/1.5.29-4984632496750592/linux-arm/cli_linux_arm64.tar.gz"; hash = "sha512-BA+9yp+LqslXROA9WGEil0WGHWlO9ZxcUtJLn8Qw4x+Z86NV3rrIaS3eip8mDiqFhCyWEdDfTcUs+SFJs+wbOw=="; };
-        "x86_64-darwin" = { url = "https://storage.googleapis.com/antigravity-public/antigravity-cli/1.5.29-4984632496750592/darwin-x64/cli_mac_x64.tar.gz"; hash = "sha512-OFIO3CG+0OClgoURzkD4WL61CyPwQt0Ru64D1tkS1Kow3qbrqRAeAq0AXIwtZnANS2sSKc+aESce+HVpR+mnYw=="; };
-        "aarch64-darwin" = { url = "https://storage.googleapis.com/antigravity-public/antigravity-cli/1.5.29-4984632496750592/darwin-arm/cli_mac_arm64.tar.gz"; hash = "sha512-Ji8uqt2Xq/J9J6MTJAyDoFF56hkEyFq5RU2MDaE+xP9dxA19Hgzn6hWIBcjBxcasV7VzYRmdEfTs5hiyPaWQtQ=="; };
+        "x86_64-linux" = { url = "https://storage.googleapis.com/antigravity-public/antigravity-cli/1.5.30-6546581994995712/linux-x64/cli_linux_x64.tar.gz"; hash = "sha512-3lKllDd3gQBc+W4oc24V+eGYq+xsRzo2ato8lgcnmNN6YyfIr05il+m62l86FBnGhliNhdCaxZo4M1Ul2Z3IaA=="; };
+        "aarch64-linux" = { url = "https://storage.googleapis.com/antigravity-public/antigravity-cli/1.5.30-6546581994995712/linux-arm/cli_linux_arm64.tar.gz"; hash = "sha512-nYzSQCF1WLa/140RKPYZciZuLahGHxwKCZ4hEEKEeGPFC8mHMjLzknsSOQFYX6qFEzdbYUzUMYgXRStBVi8Ogw=="; };
+        "x86_64-darwin" = { url = "https://storage.googleapis.com/antigravity-public/antigravity-cli/1.5.30-6546581994995712/darwin-x64/cli_mac_x64.tar.gz"; hash = "sha512-ismU8PJOCBflZB6/1RUX05L2KVcPhGLL28CKJt95YJvck5gGZwzh4Q+g3UTR4m9Si4X0//07WBIIjMqZy/rf7A=="; };
+        "aarch64-darwin" = { url = "https://storage.googleapis.com/antigravity-public/antigravity-cli/1.5.30-6546581994995712/darwin-arm/cli_mac_arm64.tar.gz"; hash = "sha512-5vyyxFxz+zhl3X4VxBpC2TwtIBM92ZiZ9042n54lgKQM1CsjHAR5SOLUGu90AICKamS2UAKjIaWuMw9sZMA5xg=="; };
       };
       target = sources.${pkgs.stdenv.hostPlatform.system};
     in

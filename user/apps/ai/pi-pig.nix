@@ -3,22 +3,30 @@
 }:
 
 let
-  version = "0.9.0";
-  goVersion = "1.27.4";
-  upstreamRevision = "3a5a35ae8ae17f89288fbcc2fc5ed3397357e7ee";
+  version = "0.9.5";
+  goVersion = "1.27.5";
+  goSrcHash = "sha256-cri6xmlmaxpycG8HA7q/iTbzFhg6/UzcR5rbKlmzR3k=";
+  upstreamRevision = "f60fd482c6cf5add50499e6d4850b88c6f783629";
   platforms = [ "x86_64-linux" "aarch64-linux" "aarch64-darwin" ];
+  # PiG pins an exact Go patch release; build it when nixpkgs has not caught up yet.
+  toolchain = if go.version == goVersion then go else go.overrideAttrs {
+    version = goVersion;
+    src = fetchurl {
+      url = "https://go.dev/dl/go${goVersion}.src.tar.gz";
+      hash = goSrcHash;
+    };
+  };
 in
-assert lib.assertMsg (go.version == goVersion) "PiG ${version} requires Go ${goVersion}, but nixpkgs supplies ${go.version}";
-buildGoModule {
+(buildGoModule.override { go = toolchain; }) {
   pname = "pig";
   inherit version;
 
   src = fetchurl {
     url = "https://github.com/MichaelKinsy/PiG/archive/refs/tags/v${version}.tar.gz";
-    hash = "sha256-cb81b2Tq99crXk5kaQLdbP6jPXSYiaaLSDKj8zLG3zA=";
+    hash = "sha256-Cto86gYkCTuziBfaxjDkX5YheHeudc/pjiCsQHiJQMk=";
   };
 
-  vendorHash = "sha256-oRD+lArStyahDbfdUHgSUXcFlJNEqsDx36TmJ2JYwnc=";
+  vendorHash = "sha256-NXfABKA59fD2LPggiht6Bj7RUF6MoOrU+j3vhREX8do=";
   proxyVendor = true;
   subPackages = [ "cmd/pig" ];
   # The extension host needs the Go compiler at runtime.
@@ -61,7 +69,7 @@ buildGoModule {
     mkdir -p "$out/libexec/pig"
     mv "$out/bin/pig" "$out/libexec/pig/pig"
     makeWrapper "$out/libexec/pig/pig" "$out/bin/pig" \
-      --prefix PATH : ${lib.makeBinPath [ nodejs ripgrep fd python3 go ]} \
+      --prefix PATH : ${lib.makeBinPath [ nodejs ripgrep fd python3 toolchain ]} \
       ${lib.optionalString (agentDir != null) "--set-default PIG_CODING_AGENT_DIR ${lib.escapeShellArg agentDir}"}
   '';
 

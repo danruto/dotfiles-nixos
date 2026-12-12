@@ -153,7 +153,7 @@ bump_pi() {
 }
 
 bump_pig() (
-  local v revision tmp hash url
+  local v revision tmp hash url gov
   v=$(ghtag MichaelKinsy/PiG)
   [ "$v" = "$(nixget "$pignix" - version 1)" ] && { echo "pig: already $v"; return; }
   revision=$(gh api "repos/MichaelKinsy/PiG/commits/v$v" --jq .sha)
@@ -168,6 +168,12 @@ bump_pig() (
   nixset "$tmp/pi-pig.nix" - upstreamRevision 1 "$revision"
   nixset "$tmp/pi-pig.nix" src hash 1 "$hash"
   nixset "$tmp/pi-pig.nix" - vendorHash 1 "sha256-AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA="
+  gov=$(gh api -H "Accept: application/vnd.github.raw" "repos/MichaelKinsy/PiG/contents/.go-version?ref=v$v")
+  [[ $gov =~ ^[0-9]+\.[0-9]+(\.[0-9]+)?$ ]] || { echo "pig: invalid .go-version '$gov'; pin unchanged" >&2; return 1; }
+  if [ "$gov" != "$(nixget "$pignix" - goVersion 1)" ]; then
+    nixset "$tmp/pi-pig.nix" - goVersion 1 "$gov"
+    nixset "$tmp/pi-pig.nix" - goSrcHash 1 "$(sri "$(nix-prefetch-url "https://go.dev/dl/go$gov.src.tar.gz")")"
+  fi
 
   if nix build --impure --no-link --file "$root/scripts/ai/pig/package.nix" \
     --argstr root "$root" --argstr package "$tmp/pi-pig.nix" --arg modulesOnly true \
