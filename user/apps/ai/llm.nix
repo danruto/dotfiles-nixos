@@ -278,10 +278,13 @@ in
   # to copy real files and keep plugin.json (including version) in one place; local git hooks
   # in pb-skills refresh the copy between switches.
   home.activation.agyPbPlugin = lib.hm.dag.entryAfter [ "writeBoundary" ] ''
-    if [ -f "${pbSkillsRepo}/justfile" ]; then
+    if [ -f "${pbSkillsRepo}/justfile" ] \
+      && ${pkgs.just}/bin/just --justfile "${pbSkillsRepo}/justfile" --show sync-agy >/dev/null 2>&1; then
       run ${pkgs.coreutils}/bin/env \
         PATH="${lib.makeBinPath [ pkgs.just pkgs.rsync pkgs.jq pkgs.bash pkgs.coreutils ]}:$PATH" \
         ${pkgs.just}/bin/just --quiet --justfile "${pbSkillsRepo}/justfile" sync-agy
+    else
+      warnEcho "agyPbPlugin: no sync-agy recipe in ${pbSkillsRepo}; agy pb plugin not synced"
     fi
   '';
 
