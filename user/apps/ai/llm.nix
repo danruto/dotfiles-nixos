@@ -163,6 +163,7 @@ let
     };
 
   aiConfigs = "${config.home.homeDirectory}/dotfiles-nixos/user/apps/ai/configs";
+  pbSkillsRepo = "${config.home.homeDirectory}/dev/pixelbrush/pb-skills";
 
   # Both Claude Code subscriptions share one config set: ~/.claude (default) and
   # ~/.claude-healix (selected with CLAUDE_CONFIG_DIR).
@@ -214,11 +215,13 @@ in
     })
     claudeDirs)) // {
     # Non-Claude harnesses read their own global-instructions filename; point
-    # both at the same canonical file so every agent gets identical rules.
+    # them at the same canonical file so every agent gets identical rules.
     # opencode's global precedence makes ~/.config/opencode/AGENTS.md win over
     # the ~/.claude/CLAUDE.md fallback (first match wins), so this replaces —
     # not duplicates — that fallback.
     ".config/opencode/AGENTS.md".source =
+      config.lib.file.mkOutOfStoreSymlink "${aiConfigs}/CLAUDE.md";
+    ".gemini/AGENTS.md".source =
       config.lib.file.mkOutOfStoreSymlink "${aiConfigs}/CLAUDE.md";
   } // lib.optionalAttrs piEnabled (lib.foldl' lib.mergeAttrs { } (map
     (dir: {
@@ -267,6 +270,19 @@ in
     run mkdir -p "${config.home.homeDirectory}/.config/opencode"
     run ln -sf "${config.home.homeDirectory}/dotfiles-nixos/user/apps/ai/configs/opencode.json" \
       "${config.home.homeDirectory}/.config/opencode/opencode.json"
+  '';
+
+  # agy's read_file permission boundary denies symlinks inside ~/.gemini/config/plugins/
+  # whose targets resolve outside that dir (even though `agy plugin validate` accepts them),
+  # so home.file / mkOutOfStoreSymlink fails at runtime. Delegate to pb-skills' `just sync-agy`
+  # to copy real files and keep plugin.json (including version) in one place; local git hooks
+  # in pb-skills refresh the copy between switches.
+  home.activation.agyPbPlugin = lib.hm.dag.entryAfter [ "writeBoundary" ] ''
+    if [ -f "${pbSkillsRepo}/justfile" ]; then
+      run ${pkgs.coreutils}/bin/env \
+        PATH="${lib.makeBinPath [ pkgs.just pkgs.rsync pkgs.jq pkgs.bash pkgs.coreutils ]}:$PATH" \
+        ${pkgs.just}/bin/just --quiet --justfile "${pbSkillsRepo}/justfile" sync-agy
+    fi
   '';
 
   # Pi settings stay writable in the repo. PiG gets a writable copy of the
