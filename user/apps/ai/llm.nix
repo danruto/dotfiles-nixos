@@ -48,7 +48,7 @@ let
       wrapProgram $out/bin/claude \
         --add-flags "--plugin-dir ${config.home.homeDirectory}/dev/pixelbrush/pb-skills/plugins/pb" \
         --add-flags "--plugin-dir ${aiConfigs}/mods/statusbar" \
-        --add-flags "--plugin-dir ${config.home.homeDirectory}/dev/pixelbrush/pb-skills/plugins/genui"
+        --add-flags "--plugin-dir ${config.home.homeDirectory}/dev/pixelbrush/pb-skills/plugins/xp"
     '';
     inherit (claude-code-unwrapped) meta;
   };
