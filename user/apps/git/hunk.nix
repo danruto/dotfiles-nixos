@@ -1,24 +1,24 @@
 { lib, stdenv, fetchurl, autoPatchelfHook }:
 
 let
-  version = "0.25.0";
+  version = "0.26.0";
 
   sources = {
     "x86_64-linux" = {
       asset = "hunkdiff-linux-x64";
-      sha256 = "sha256-/DMBFRqbNUALAiPXMEHOqF+xiXLW3FyXorvcQn+tKv4=";
+      sha256 = "sha256-PtmrS1rX+m8poNSSVrYCaWjtVPt1biJO19w5LOGsUsA=";
     };
     "aarch64-linux" = {
       asset = "hunkdiff-linux-arm64";
-      sha256 = "sha256-Es9KOK4d8oLe4p//5TkTTdaUPWZyU6EcI7HZ7CSfHYg=";
+      sha256 = "sha256-YxmwEgu59iHujuPZGdIPD0rzguIe1nXBDaWTZsXzuOM=";
     };
     "x86_64-darwin" = {
       asset = "hunkdiff-darwin-x64";
-      sha256 = "sha256-0X+YESQuU2/Lw+cYDFjzBuJ+9DqtQOLovHMAiLF2yWA=";
+      sha256 = "sha256-CVtf+W6B7CC8Pdgji0uA4Ps5pNfOeccpxLTLJ90HDs0=";
     };
     "aarch64-darwin" = {
       asset = "hunkdiff-darwin-arm64";
-      sha256 = "sha256-Kld5CbR4JCvHWYK+MLwsXr+aAET8OKrZSxEat+mpkuA=";
+      sha256 = "sha256-pURE5Nr62+Y+8iIaTZGsrdn/n/Zxcb7IimvS9nuNVUM=";
     };
   };
 
