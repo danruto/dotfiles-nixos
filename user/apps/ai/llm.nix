@@ -25,12 +25,12 @@ let
   # https://downloads.claude.ai/claude-code-releases/<version>/manifest.zst.json
   claude-code-unwrapped = pkgs-master.claude-code.override {
     manifest = {
-      version = "2.1.347";
+      version = "2.1.352";
       platforms = {
-        "darwin-arm64" = { binary = "claude.zst"; checksum = "c4ec190a8a0307c0c5424f43b307c87c73b557823bfc115c98791170ca160fa1"; };
-        "darwin-x64" = { binary = "claude.zst"; checksum = "1d1d78bc9aeb73894ff3b5bdad62881d50e134db4ccc09a72b446fecad036ee7"; };
-        "linux-arm64" = { binary = "claude.zst"; checksum = "a7792592f3c407095f8cc9688b03d409557550914275e3634b29977086727a4a"; };
-        "linux-x64" = { binary = "claude.zst"; checksum = "48a3a2dc5d2e38468a07bbde2590b043c185aa99a8168c808eb84373208d533e"; };
+        "darwin-arm64" = { binary = "claude.zst"; checksum = "04078d14d71f7b91cac2d3b219c3b0cb2cb0e43e28e720d0655a689bd1b31a70"; };
+        "darwin-x64" = { binary = "claude.zst"; checksum = "5d8631896564231d878d7447690e082ce2bb88c98df8f66e3ecf5c780b9e13c0"; };
+        "linux-arm64" = { binary = "claude.zst"; checksum = "1f3b1201fc96e87f68cb2653db49673242c8b1035b24847db9e0db0354316a2b"; };
+        "linux-x64" = { binary = "claude.zst"; checksum = "300b913d935ff95808859086b1e9c5649cc1218ff62ec6922085f005719eb5db"; };
       };
     };
   };
@@ -59,12 +59,12 @@ let
   # `npm view @tokscale/cli-<plat> dist.integrity`.
   tokscale =
     let
-      version = "4.26.0";
+      version = "4.26.1";
       sources = {
-        "x86_64-linux" = { plat = "linux-x64-gnu"; hash = "sha512-1hIns+jWlwSvnrpWYrwTHNyuu2vGIjHMkRRlAACmJ3oNW5RUAyvl8qOyjK1Yf21rA+Nd37j091ptsHfNWkDwwA=="; };
-        "aarch64-linux" = { plat = "linux-arm64-gnu"; hash = "sha512-ekpKJOVbWp6XMNPg207n34h5LsZfUKf9FjsKqbQt4oqj8Oln+Uoi7hnduayjVsb1/zbFszA5dOYRyHYwo2FG1w=="; };
-        "x86_64-darwin" = { plat = "darwin-x64"; hash = "sha512-pFVU3x5Jd0MKQZYjqhkMhX2JH3SJFrkfiGDYz0Btc9AknKE2oiwGlzGgWOjBsDXSM/sbqx2guOKbnVvofUtA/w=="; };
-        "aarch64-darwin" = { plat = "darwin-arm64"; hash = "sha512-YCRQdU56lqykFNZkk0Z1pC7MjiwFlSGv2TvNl6V+2R9hcJ6GTtaSQNecirMGP8QeFAF19oXAjiwzZ8Zjr7C8Nw=="; };
+        "x86_64-linux" = { plat = "linux-x64-gnu"; hash = "sha512-LKsnE7c7r1xz51fgfCm81d+akLmteUM8XqRfYtym5YCNHAbFOvpZVY/6eee6X6JJJC6auHbGXTxq73lC8/DBLA=="; };
+        "aarch64-linux" = { plat = "linux-arm64-gnu"; hash = "sha512-YQPN8wr58ZR6mDWKTWfkRqjhooroGc/TS6xyH7Uhx4mwheoi1JPUB6J6o9RKsc3yWB0ZaGzivEBk24CSurwgfA=="; };
+        "x86_64-darwin" = { plat = "darwin-x64"; hash = "sha512-lThsVPfKbhrA/tCEBoxnbwaskh756s40mOfb5XQ+vFzI1X3ghs+G8fh3gDMDPL3UndTNK30JvpQLNh5WY0fPgQ=="; };
+        "aarch64-darwin" = { plat = "darwin-arm64"; hash = "sha512-zc5HCaAou4tz2sAx3BBv47svLbhEIqwRKf4y0Er0T7nEUdL3yA/JMygWjTC/7nGA26uvClSbwqW+WmX3KTwqDg=="; };
       };
       target = sources.${pkgs.stdenv.hostPlatform.system};
     in
@@ -94,12 +94,12 @@ let
   # `npm view @opencode/cli-<plat>@<version> dist.integrity`.
   opencode =
     let
-      version = "2.5.1";
+      version = "2.6.3";
       hashes = {
-        "x86_64-linux" = { plat = "linux-x64"; hash = "sha512-U0NG5ofVscMnoZoDas9NUfZ+6dDc26Tm1yhBBpcR2LioteLzy4dyKjxYVFTFjS0UinqiKLn0iJfbDzG4XUONjg=="; };
-        "aarch64-linux" = { plat = "linux-arm64"; hash = "sha512-2CZ0V0Fd5be4B1K+eh9B8UISg+LxifXlwsiOMGCCgZswYeqVrPLu7XbXA0+WYk/sAAC6sydUer8YJxoEJJwMpA=="; };
-        "x86_64-darwin" = { plat = "darwin-x64"; hash = "sha512-bZXX3uIV/1FHUwdE4nyiqDvD8d5o7CqGIKylB3TU5SxFA4C0dC1BnqBEP+N3t37Fv9T9ttv/oFI+gEQI1rrLGg=="; };
-        "aarch64-darwin" = { plat = "darwin-arm64"; hash = "sha512-MrYv7MmRl4WB5o2Vo/B4JrfRMR1pvb7ModuSb0uWBngZ8nS0ZxNKMsrTgKv/mcZEtIwAOXzNq6amQILneAsxVQ=="; };
+        "x86_64-linux" = { plat = "linux-x64"; hash = "sha512-pho2iWSpTXJkGqN8Ink1x5U3s2nQ7e1sMNoLEvB7N/KgmFYuoBPkRsu/oj6w5QvzwlRjuBmAymRef/fxQzJWhA=="; };
+        "aarch64-linux" = { plat = "linux-arm64"; hash = "sha512-ObRYCdjD93fJYO51qOqPdOs621i1m9nHqDdJT6fONqtzhGz77JQmIEjkHB6dypQj2YL9Fcnnf5pRBtFZKIusPQ=="; };
+        "x86_64-darwin" = { plat = "darwin-x64"; hash = "sha512-3HYryq/C5R68YLOfh9gZsbXNqi4HVvF9cYUOZucoLhj+JPvv9BEmAxHQkgIdWoMJAYqLLLPBjR9JVaK9EkTzNg=="; };
+        "aarch64-darwin" = { plat = "darwin-arm64"; hash = "sha512-HMwReamduDfxdEVGklFtbM1qa8IuqgccgEnmgQjdV+1TDNOvPHCpKtip08YB2/6R0WhvmVEoNoHx8vTwnGY9og=="; };
       };
       target = hashes.${pkgs.stdenv.hostPlatform.system};
     in
@@ -137,12 +137,12 @@ let
   # to the store, so updates only come through the pin.
   antigravity =
     let
-      version = "1.5.31";
+      version = "1.6.0";
       sources = {
-        "x86_64-linux" = { url = "https://storage.googleapis.com/antigravity-public/antigravity-cli/1.5.31-6688508300099584/linux-x64/cli_linux_x64.tar.gz"; hash = "sha512-uaxVGNEXqDoueFqdjoL5I6O5D8K6v0EvzpDTdNgmJ6G0DjtUiWQg5wsssuy92SuoPxSxQAylQ9N32hreNDe7mw=="; };
-        "aarch64-linux" = { url = "https://storage.googleapis.com/antigravity-public/antigravity-cli/1.5.31-6688508300099584/linux-arm/cli_linux_arm64.tar.gz"; hash = "sha512-HZNW8BEE9DrYUQCa0K/Sjt+Qn+jj0hdGlxSEGkTjj3iGF0aPpGmQuVpT0+Vrf+NgK3bch4E2QhXd1tSYzRUnuQ=="; };
-        "x86_64-darwin" = { url = "https://storage.googleapis.com/antigravity-public/antigravity-cli/1.5.31-6688508300099584/darwin-x64/cli_mac_x64.tar.gz"; hash = "sha512-AsDRunOo8Lj1lxRj2BiKrU+aIc8p0Vm5DsDz8hZuTsu4lDc0s9vUwpJV94gutSTd3nf6vYK+MFM057cJPtXc9A=="; };
-        "aarch64-darwin" = { url = "https://storage.googleapis.com/antigravity-public/antigravity-cli/1.5.31-6688508300099584/darwin-arm/cli_mac_arm64.tar.gz"; hash = "sha512-ICAHXNmJFbZOnb6yNErXdOaxEZtWhHO0kulMeUPyUk2A0vmzH2hbHBqE5V2JyGSNnvjcayUiG9Pjlot7Afznaw=="; };
+        "x86_64-linux" = { url = "https://storage.googleapis.com/antigravity-public/antigravity-cli/1.6.0-6289397793030144/linux-x64/cli_linux_x64.tar.gz"; hash = "sha512-IT7EdlxtNKVwpldVq2f/s/ZIiL50geI1mHOqqoKKmb2iPouYI3WlYNBQJrUvoSpHUOeRsSm3hlmjWk/AZpyoQw=="; };
+        "aarch64-linux" = { url = "https://storage.googleapis.com/antigravity-public/antigravity-cli/1.6.0-6289397793030144/linux-arm/cli_linux_arm64.tar.gz"; hash = "sha512-ym9xtRnk0AwBDcFYlcSe3fUc13Ac0qjCYpsvop1eXzg2AJiNGPJAUxz0MYVhMV4vEz5Ry5LW57KAQ6FS3opFZA=="; };
+        "x86_64-darwin" = { url = "https://storage.googleapis.com/antigravity-public/antigravity-cli/1.6.0-6289397793030144/darwin-x64/cli_mac_x64.tar.gz"; hash = "sha512-wOhlB6+x0eXXv6+9pdZMI0xKqTNztZwHHA0EVVUZYWsa/HgENq0/xzE6R5p585t8tGbFfU8qEr9aasWUnkTnpA=="; };
+        "aarch64-darwin" = { url = "https://storage.googleapis.com/antigravity-public/antigravity-cli/1.6.0-6289397793030144/darwin-arm/cli_mac_arm64.tar.gz"; hash = "sha512-JsZGfMs1+X2LI7Qv1Koq/mXZ36kIEmv7e44+9fWyDtTBm6pHGpwHjI6pz09oC5H6WqYUFLgl3L6B6VUFSz5qTQ=="; };
       };
       target = sources.${pkgs.stdenv.hostPlatform.system};
     in
