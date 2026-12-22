@@ -10,8 +10,15 @@
     # package = pkgs.unstable.neovim-unwrapped;
     # Nightly's checkPhase runs `make functionaltest__treesitter`; upstream test
     # breakage otherwise blocks the whole rebuild.
-    package = neovim-nightly-overlay.packages.${pkgs.stdenv.hostPlatform.system}.default.overrideAttrs (_: {
+    package = neovim-nightly-overlay.packages.${pkgs.stdenv.hostPlatform.system}.default.overrideAttrs (old: {
       doCheck = false;
+      # Upstream renamed nvim.desktop to org.neovim.nvim.desktop; the nixpkgs
+      # wrapper still hardcodes the old name and fails without it.
+      postInstall = (old.postInstall or "") + ''
+        if [ -e $out/share/applications/org.neovim.nvim.desktop ] && [ ! -e $out/share/applications/nvim.desktop ]; then
+          mv $out/share/applications/org.neovim.nvim.desktop $out/share/applications/nvim.desktop
+        fi
+      '';
     });
 
     extraPackages = with pkgs; [
