@@ -26,7 +26,6 @@
     # ../../user/apps/terminal/lazyvim.nix
     ../../user/apps/fileman/yazi.nix
     ../../user/apps/terminal/myvim.nix
-    # ../../user/apps/terminal/helix.nix
     ../../user/apps/terminal/helix-fork.nix
     ../../user/apps/networking/ssh.nix
   ];

@@ -36,7 +36,7 @@
         inherit (inputs)
           blocklist-hosts neovim-nightly-overlay wanderer fff
           nixos-wsl niri mango nixos-hardware
-          helium dms dms-plugin-diskusage helix helix-fork
+          helium dms dms-plugin-diskusage helix-fork
           rex;
       };
 
@@ -77,7 +77,6 @@
       };
 
       darwinConfigurations = {
-        work2 = mkSystem { hostname = "work2"; system = "aarch64-darwin"; platform = "darwin"; };
         nearmap = mkSystem { hostname = "nearmap"; system = "aarch64-darwin"; platform = "darwin"; username = "danny.sok"; };
       };
 
@@ -108,11 +107,6 @@
     blocklist-hosts = {
       url = "github:StevenBlack/hosts";
       flake = false;
-    };
-
-    helix = {
-      url = "github:helix-editor/helix";
-      inputs.nixpkgs.follows = "nixpkgs-unstable";
     };
 
     helix-fork = {

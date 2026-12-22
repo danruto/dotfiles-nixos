@@ -9,11 +9,10 @@
 #
 # The fast path renders every themed file under ~/.local/state/theme/current,
 # which the app configs read as out-of-store symlinks. Everything switches
-# without Nix except vscode (its theme is a VS Code extension and only updates
-# on --rebuild).
+# without Nix.
 #
 # The chosen name is still written to flake.nix so a later `make switch`
-# reconciles vscode and the system-level theme (greeter/boot).
+# reconciles the system-level theme (greeter/boot).
 set -euo pipefail
 
 REPO="$(cd "$(dirname "$0")/.." && pwd)"
@@ -123,4 +122,3 @@ echo ""
 "$(dirname "$0")/theme-apply-live"
 echo ""
 echo "Running helix/yazi/editors pick the new theme up on restart."
-echo "vscode still holds the previous palette until 'scripts/theme-set $name --rebuild'."

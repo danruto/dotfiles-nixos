@@ -1,10 +1,6 @@
 # Theming is generated at runtime by scripts/theme-render (scripts/theme-set).
 # Stylix targets are all off: the base16 YAML in themes/<name>/ is the only
 # source of truth, and every app reads a file under ~/.local/state/theme.
-#
-# `vscode` is the one exception — its theme is a VS Code extension, which can't
-# be swapped at runtime, so it still comes from the Stylix target and only
-# updates on `theme-set --rebuild`.
 { config, lib, pkgs, platform ? "nixos", ... }:
 
 let
@@ -112,10 +108,5 @@ in
         general = ''"D2KodingLigature Nerd Font,12"'';
       };
     };
-  };
-
-  stylix.targets = {
-    # vscode's theme is an extension and can't be swapped at runtime.
-    vscode.enable = true;
   };
 }

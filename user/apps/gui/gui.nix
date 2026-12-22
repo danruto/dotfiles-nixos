@@ -6,10 +6,7 @@ let
     vesktop
   ];
 
-  # TODO: mpv, nemo, vscode should be it's own modules as it needs settings
   unstable-packages = with pkgs-unstable; [
-    # insomnium
-    # insomnia
     # mpv - using flatpak instead
     slack
   ];

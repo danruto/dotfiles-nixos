@@ -18,7 +18,6 @@ in
   #   user/apps/fileman/yazi.nix
   #   user/apps/terminal/curl.nix
   #   user/lang/{go,typescript} - toolchains live in the VM
-  #   user/wm/miri           - replaced by rift, no longer installed
   imports = [
     ../../user/shell/sh.nix # Fish config
     ../../user/apps/git/git.nix # My git config

@@ -1,19 +1,15 @@
 { pkgs, pkgs-unstable, email, ... }:
 
 let
-  hunk = pkgs.callPackage ./hunk.nix { };
 
   stable-packages = with pkgs; [
     git
     # gitui
     gh
-    hunk
   ];
 
   unstable-packages = with pkgs-unstable; [
-    jujutsu
     # lazyjj
-    gh-dash
     gitui
   ];
 
@@ -28,7 +24,6 @@ in
       init.defaultBranch = "main";
       user.name = name;
       user.email = email;
-      core.pager = "${hunk}/bin/hunk pager";
       alias.hd = "diff";
       # Tools reorder keys in these files; sorting on commit hides order-only churn.
       filter.jsonsort = {

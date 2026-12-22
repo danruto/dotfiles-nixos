@@ -24,7 +24,6 @@
     ../../user/apps/terminal/myvim.nix
     ../../user/apps/terminal/music.nix
     ../../user/apps/terminal/curl.nix # network request cli/tuis
-    # ../../user/apps/terminal/helix.nix
     ../../user/apps/terminal/helix-fork.nix
     ../../user/apps/terminal/kitty.nix
     ../../user/apps/terminal/foot.nix
@@ -38,7 +37,6 @@
     ../../user/apps/networking/ssh.nix
     # ../../user/apps/gui/gui.nix
     # ../../user/apps/gui/neovide.nix
-    # ../../user/apps/gui/vscode.nix
     # ../../user/apps/networking/wireguard.nix
     # ../../user/apps/security/1password.nix
     # ../../user/apps/security/protonvpn.nix
