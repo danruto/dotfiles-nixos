@@ -144,6 +144,9 @@ norb:
 hm/switch:
 	ulimit -n 8192; nix run home-manager/release-26.05 -- switch --flake '.#danruto@orb-arch'
 
+hm2/switch:
+	ulimit -n 8192; nix run home-manager/release-26.05 -- switch --flake '.#danruto@dev-arch'
+
 # Bump the hand-pinned upstream packages. `make bump PKG="pi opencode"` for a subset.
 bump:
 	./scripts/bump $(PKG)
@@ -156,4 +159,4 @@ fmt/settings:
 				mv "$$file.tmp" "$$file" || exit 1; \
 		done' sh {} +
 
-.PHONY: bump help switch norb hm/switch fmt/settings vm/help vm/bootstrap/0 vm/bootstrap/1 vm/bootstrap/2 vm/bootstrap/u vm/secrets vm/copy vm/git_update vm/switch vm/ssh
+.PHONY: bump help switch norb hm/switch hm2/switch fmt/settings vm/help vm/bootstrap/0 vm/bootstrap/1 vm/bootstrap/2 vm/bootstrap/u vm/secrets vm/copy vm/git_update vm/switch vm/ssh
