@@ -2,14 +2,16 @@ return {
 	{
 		"lewis6991/gitsigns.nvim",
 		ft = "gitcommit",
-		event = "User ActuallyEditing",
+		event = { "BufReadPost", "BufNewFile" },
 		dependencies = "nvim-lua/plenary.nvim",
 		opts = {
-			add = { hl = "DiffAdd", text = "│", numhl = "GitSignsAddNr" },
-			change = { hl = "DiffChange", text = "│", numhl = "GitSignsChangeNr" },
-			delete = { hl = "DiffDelete", text = "", numhl = "GitSignsDeleteNr" },
-			topdelete = { hl = "DiffDelete", text = "‾", numhl = "GitSignsDeleteNr" },
-			changedelete = { hl = "DiffChangeDelete", text = "~", numhl = "GitSignsChangeNr" },
+			signs = {
+				add = { text = "│" },
+				change = { text = "│" },
+				delete = { text = "" },
+				topdelete = { text = "‾" },
+				changedelete = { text = "~" },
+			},
 		},
 	},
 	{

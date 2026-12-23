@@ -1,5 +1,24 @@
 { lib, pkgs, pkgs-unstable, neovim-nightly-overlay, fff, ... }:
 
+let
+  tree-sitter-blood = pkgs-unstable.neovimUtils.grammarToPlugin (pkgs-unstable.tree-sitter.buildGrammar {
+    language = "blood";
+    version = "0.1.0-unstable-2026-12-23";
+    src = pkgs.fetchFromGitHub {
+      owner = "anomalyco";
+      repo = "tree-sitter-blood";
+      rev = "53868306130cb4039580b2d12bf9d57684f93ab8";
+      hash = "sha256-5QUow1++wPsIuoDDuCIO/WQfLENPzgGqlgAFRE8BxIc=";
+    };
+    # Upstream uses capture names Neovim themes don't define.
+    postPatch = ''
+      substituteInPlace queries/highlights.scm \
+        --replace-fail "@comment.doc" "@comment.documentation" \
+        --replace-fail "@variable.special" "@variable.builtin" \
+        --replace-fail "@variant" "@constructor"
+    '';
+  });
+in
 {
   programs.neovim = {
     enable = true;
@@ -26,11 +45,8 @@
       ripgrep
       nixpkgs-fmt
       stylua
-      mermaid-cli
       imagemagick
     ];
-
-    extraLuaPackages = ps: [ ps.magick ];
 
     plugins = with pkgs.vimPlugins; [
       lazy-nvim
@@ -104,15 +120,6 @@
           };
         };
 
-        # neocodeium = pkgs.vimUtils.buildVimPlugin {
-        #   pname = "neocodeium";
-        #   version = "2025-06-11";
-        #   src = pkgs.fetchFromGitHub {
-        #     owner = "monkoose";
-        #     repo = "neocodeium";
-        #   };
-        # };
-
         makurai-nvim = pkgs.vimUtils.buildVimPlugin {
           pname = "makurai-nvim";
           version = "2026-05-22";
@@ -134,17 +141,6 @@
             hash = "sha256-tfagWNHlfCRQ0BMihFCubKgMUpp5QtFl91ja4/Y2/gI=";
           };
         };
-
-        # mssql-nvim = pkgs.vimUtils.buildVimPlugin {
-        #   pname = "mssql.nvim";
-        #   version = "2025-05-28";
-        #   src = pkgs.fetchFromGitHub {
-        #     owner = "Kurren123";
-        #     repo = "mssql.nvim";
-        #     rev = "551edd9572cbe50574dacac6287faeea59c25a78";
-        #     hash = "sha256-/Bk9MMVol8bPPsVnn5Dtfz3cj4CPqkObFu1kulld548=";
-        #   };
-        # };
 
         debugmaster-nvim = pkgs.vimUtils.buildVimPlugin {
           pname = "debugmaster.nvim";
@@ -175,13 +171,9 @@
           plenary-nvim
 
           # QoL
-          nvim-ts-autotag
-          vim-closetag
-          tagalong-vim
           typescript-tools-nvim
           crates-nvim
           rustaceanvim
-          hover-nvim
           snacks-nvim
           mini-nvim
           # my-mini-nvim
@@ -199,19 +191,10 @@
           # { name = "mini.statusbar"; path = mini-nvim; }
           # { name = "mini.trailspace"; path = mini-nvim; }
           flash-nvim
-          grug-far-nvim
           fff.packages.${pkgs.stdenv.hostPlatform.system}.fff-nvim
 
           # UI
-          # lsp-inlayhints-nvim
           tiny-inline-diagnostic-nvim
-          nui-nvim
-          nvim-web-devicons
-          todo-comments-nvim
-          dropbar-nvim
-          nvim-colorizer-lua
-          diagram-nvim
-          image-nvim
           render-markdown-nvim
 
           # Git
@@ -229,7 +212,6 @@
           blink-cmp
           lazy-lsp-nvim
           nvim-dap
-          # nvim-dap-ui
           debugmaster-nvim
           nvim-dap-go
           nvim-nio
@@ -237,22 +219,10 @@
           roslyn-nvim
           gopher-nvim
 
-          # LLM
-          # neocodeium
-          # codecompanion-nvim
-          avante-nvim
-          blink-cmp-avante
-
           # Snippets
           friendly-snippets
-          { name = "LuaSnip"; path = luasnip; }
-
-          # UI Utils
-          # mssql-nvim
-          nvim-dbee
 
           # Formatters
-          editorconfig-vim
           conform-nvim
 
           # Treesitter grammars (use pkgs-unstable to match nvim-treesitter queries)
@@ -446,11 +416,13 @@
           nvim-treesitter-parsers.vim
           nvim-treesitter-parsers.yaml
           nvim-treesitter-parsers.zig
+          tree-sitter-blood
         ];
       };
     in
     "${parsers}/parser";
 
+  xdg.configFile."nvim/queries/blood/highlights.scm".source = "${tree-sitter-blood}/queries/blood/highlights.scm";
   xdg.configFile."nvim/after".source = ./configs/nvim/after;
   xdg.configFile."nvim/lua".source = ./configs/nvim/lua;
 

@@ -13,31 +13,12 @@ return {
 			{ ",dgs", "<CMD>lua require'dap-go'.debug_test()", desc = "Start dap go test" },
 		},
 		dependencies = {
-			{
-				"rcarriga/nvim-dap-ui",
-				enabled = false,
-				keys = {
-					{
-						",dt",
-						function()
-							local ok, dapui = pcall(require, "dapui")
-							if not ok then
-								return
-							end
-
-							dapui.toggle()
-						end,
-						desc = "Toggle DAP UI",
-					},
-				},
-			},
 			{ "miroshQa/debugmaster.nvim" },
 			{ "leoluz/nvim-dap-go" },
 			{ "nvim-neotest/nvim-nio" },
 		},
 		config = function()
 			local dap = require("dap")
-			local dapui_ok, dapui = pcall(require, "dapui")
 
 			local function get_arguments()
 				return coroutine.create(function(dap_run_co)
@@ -212,21 +193,6 @@ return {
 					processId = require("dap.utils").pick_process,
 				},
 			}
-
-			-- DAP UI Setup (optional)
-			if dapui_ok then
-				dapui.setup()
-
-				dap.listeners.after.event_initialized["dapui_config"] = function()
-					dapui.open()
-				end
-				dap.listeners.before.event_terminated["dapui_config"] = function()
-					dapui.close()
-				end
-				dap.listeners.before.event_exited["dapui_config"] = function()
-					dapui.close()
-				end
-			end
 		end,
 	},
 }

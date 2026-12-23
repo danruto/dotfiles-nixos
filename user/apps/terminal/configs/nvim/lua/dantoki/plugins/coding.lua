@@ -1,8 +1,4 @@
 return {
-	"windwp/nvim-ts-autotag",
-	"editorconfig/editorconfig-vim",
-	"alvan/vim-closetag",
-	"AndrewRadev/tagalong.vim",
 	{
 		"nvim-treesitter/nvim-treesitter",
 		version = false,
@@ -26,10 +22,11 @@ return {
 		end,
 		config = function()
 			vim.treesitter.language.register("c_sharp", "cs")
+			vim.filetype.add({ extension = { blood = "blood" } })
 
 			vim.api.nvim_create_autocmd("FileType", {
 				pattern = {
-					"bash", "c", "cs", "cpp", "css", "dockerfile", "fish",
+					"bash", "blood", "c", "cs", "cpp", "css", "dockerfile", "fish",
 					"gitignore", "gleam", "go", "graphql", "html", "http", "hurl",
 					"javascript", "json", "json5", "just", "lua", "markdown",
 					"nix", "python", "regex", "rust", "scss", "sql", "svelte", "toml",
@@ -64,6 +61,7 @@ return {
 	},
 	{
 		"nvim-mini/mini.nvim",
+		event = "VeryLazy",
 		version = false,
 		config = function()
 			require("mini.ai").setup()
@@ -106,9 +104,6 @@ return {
 			require("mini.statusline").setup()
 			require("mini.trailspace").setup()
 		end,
-		specs = {
-			{ "nvim-tree/nvim-web-devicons", enabled = false, optional = true },
-		},
 		init = function()
 			package.preload["nvim-web-devicons"] = function()
 				require("mini.icons").mock_nvim_web_devicons()

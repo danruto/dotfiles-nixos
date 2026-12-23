@@ -87,16 +87,6 @@ return {
 	},
 	-- { "Alexis12119/nightly.nvim" },
 	{
-		"CWood-sdf/pineapple",
-		-- dependencies = require("dantoki.pineapple"),
-		enabled = false,
-		opts = {
-			installedRegistry = "dantoki.pineapple",
-			colorschemeFile = "after/plugin/theme.lua",
-		},
-		cmd = "Pineapple",
-	},
-	{
 		"catppuccin/nvim",
 		-- lazy = false,
 		name = "catppuccin",
