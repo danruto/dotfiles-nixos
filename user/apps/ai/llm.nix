@@ -86,7 +86,8 @@ let
       };
     };
 
-  pi-coding-agent = pkgs-master.callPackage ./pi.nix { };
+  # Not pkgs-master: Hydra never prebuilds master, so its nodejs compiles from source.
+  pi-coding-agent = pkgs-unstable.callPackage ./pi.nix { };
 
   # opencode v2 ships as prebuilt bun binaries under the @opencode/cli npm
   # scope; nixpkgs' `opencode` is still the v1 source build. Bumping means a

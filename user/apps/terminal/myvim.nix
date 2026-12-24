@@ -27,18 +27,23 @@ in
     # package = pkgs.neovim-unwrapped;
     # package = pkgs.unstable.neovim-unwrapped.override ({ tree-sitter = pkgs.tree-sitter; });
     # package = pkgs.unstable.neovim-unwrapped;
-    # Nightly's checkPhase runs `make functionaltest__treesitter`; upstream test
-    # breakage otherwise blocks the whole rebuild.
-    package = neovim-nightly-overlay.packages.${pkgs.stdenv.hostPlatform.system}.default.overrideAttrs (old: {
-      doCheck = false;
-      # Upstream renamed nvim.desktop to org.neovim.nvim.desktop; the nixpkgs
-      # wrapper still hardcodes the old name and fails without it.
-      postInstall = (old.postInstall or "") + ''
-        if [ -e $out/share/applications/org.neovim.nvim.desktop ] && [ ! -e $out/share/applications/nvim.desktop ]; then
-          mv $out/share/applications/org.neovim.nvim.desktop $out/share/applications/nvim.desktop
-        fi
-      '';
-    });
+    # Wrapped rather than overrideAttrs'd so the nix-community cache build is
+    # used as-is. Upstream renamed nvim.desktop to org.neovim.nvim.desktop; the
+    # nixpkgs wrapper still hardcodes the old name and fails without it.
+    package =
+      let
+        nightly = neovim-nightly-overlay.packages.${pkgs.stdenv.hostPlatform.system}.default;
+      in
+      pkgs.symlinkJoin {
+        inherit (nightly) name version meta;
+        paths = [ nightly ];
+        passthru = (nightly.passthru or { }) // { inherit (nightly) lua; };
+        postBuild = ''
+          if [ -e $out/share/applications/org.neovim.nvim.desktop ] && [ ! -e $out/share/applications/nvim.desktop ]; then
+            ln -s org.neovim.nvim.desktop $out/share/applications/nvim.desktop
+          fi
+        '';
+      };
 
     extraPackages = with pkgs; [
       # Telescope
