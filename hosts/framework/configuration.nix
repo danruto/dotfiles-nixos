@@ -34,6 +34,7 @@ with lib;
       ../../system/wm/dms.nix
 
       ../../system/apps/docker.nix
+      ../../system/apps/rex.nix
 
       ../../user/apps/fileman/nautilus.nix
       ../../user/apps/browser/helium.nix

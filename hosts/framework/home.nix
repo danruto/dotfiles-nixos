@@ -1,4 +1,4 @@
-{ config, pkgs, pkgs-unstable, ... }:
+{ config, pkgs, pkgs-unstable, osConfig, ... }:
 let
   hc = pkgs.callPackage ../../user/apps/terminal/herdr-core.nix { };
 in
@@ -29,6 +29,7 @@ in
     ../../user/apps/terminal/kitty.nix
     ../../user/apps/terminal/foot.nix
     ../../user/apps/terminal/herdr-app.nix # Herdr desktop app layouts/mods
+    ../../user/apps/terminal/rex-sync.nix
     ../../user/wm/hyprland/hyprland.nix
     ../../user/wm/niri/niri.nix
     ../../user/apps/ai/llm.nix
@@ -77,6 +78,8 @@ in
 
   # Enable automatic start/restart of systemd user services
   systemd.user.startServices = "sd-switch";
+
+  local.rexSync.rexBin = "${osConfig.services.rex.package}/bin/rex";
 
   # Blocks logind's IdleAction (system/hardware/power.nix) while any hc agent
   # terminal reports "working". The inhibitor is held continuously, not
