@@ -15,11 +15,6 @@
       # inputs.nixpkgs.follows = "nixpkgs-unstable";
     };
 
-    helix-fork = {
-      url = "github:gj1118/helix";
-      # inputs.nixpkgs.follows = "nixpkgs-unstable";
-    };
-
     quickshell = {
       url = "github:outfoxxed/quickshell";
       inputs.nixpkgs.follows = "nixpkgs";
@@ -39,7 +34,6 @@
     , neovim-nightly-overlay
     , nur
     , rust-overlay
-    , helix-fork
     , quickshell
     , noctalia
     , ...
@@ -70,7 +64,6 @@
             inherit neovim-nightly-overlay;
             inherit nur;
             inherit rust-overlay;
-            inherit helix-fork;
             inherit quickshell;
             inherit noctalia;
 

@@ -121,4 +121,4 @@ fi
 echo ""
 "$(dirname "$0")/theme-apply-live"
 echo ""
-echo "Running helix/yazi/editors pick the new theme up on restart."
+echo "Running yazi/editors pick the new theme up on restart."

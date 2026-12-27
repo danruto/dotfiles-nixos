@@ -9,7 +9,6 @@
     ../../user/shell/tui.nix # Useful cli/tui apps
     ../../user/apps/git/git.nix # My git config
     ../../user/apps/terminal/myvim.nix
-    ../../user/apps/terminal/helix-fork.nix
     ../../user/lang/cc/cc.nix # C and C++ tools
     ../../user/lang/rust/rust.nix # Rust tools
     ../../user/lang/typescript/typescript.nix # typescript tools

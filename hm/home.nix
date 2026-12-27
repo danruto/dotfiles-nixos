@@ -77,7 +77,7 @@
   #  /etc/profiles/per-user/danruto/etc/profile.d/hm-session-vars.sh
   #
   home.sessionVariables = {
-    EDITOR = "hx";
+    EDITOR = "nvim";
   };
 
   # Enable automatic start/restart of systemd user services
@@ -102,7 +102,6 @@
     ../user/lang/shell/shell.nix
     ../user/apps/terminal/myvim.nix
     ../user/apps/terminal/curl.nix
-    ../user/apps/terminal/helix-fork.nix
     ../user/apps/terminal/foot.nix
     ../user/apps/fileman/yazi.nix
     ../user/apps/ai/llm.nix

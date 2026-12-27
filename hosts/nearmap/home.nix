@@ -24,7 +24,6 @@ in
     ../../user/lang/nix/nix.nix # nix tools
     ../../user/lang/shell/shell.nix # shell tools
     ../../user/apps/terminal/myvim.nix
-    ../../user/apps/terminal/helix-fork.nix
     ../../user/apps/terminal/herdr-app.nix
     ../../user/apps/terminal/rex-app.nix
     ../../user/apps/networking/ssh.nix
@@ -50,7 +49,7 @@ in
 
   # Carried over from ../shared.nix, which this host no longer imports.
   home.sessionVariables = {
-    EDITOR = "hx";
+    EDITOR = "nvim";
   };
 
   # home-manager owns ~/.ssh/config, so OrbStack's `orb` host has to be

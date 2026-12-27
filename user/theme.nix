@@ -36,9 +36,6 @@ in
     "bat/themes/base16-stylix.tmTheme" = lib.mkForce {
       source = link "${current}/bat.tmTheme";
     };
-    "helix/themes/stylix.toml" = lib.mkForce {
-      source = link "${current}/helix-theme.toml";
-    };
     "Kvantum/Base16Kvantum/Base16Kvantum.kvconfig" = {
       source = link "${current}/Kvantum/Base16Kvantum/Base16Kvantum.kvconfig";
     };

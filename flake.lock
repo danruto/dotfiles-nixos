@@ -437,28 +437,6 @@
         "type": "github"
       }
     },
-    "helix-fork": {
-      "inputs": {
-        "nixpkgs": [
-          "nixpkgs-unstable"
-        ],
-        "rust-overlay": "rust-overlay_2"
-      },
-      "locked": {
-        "lastModified": 1789485943,
-        "narHash": "sha256-TsFiNqhN5VJGY/VOlqVzOUM4YlLTP8LxKxoW4ORhbHE=",
-        "owner": "gj1118",
-        "repo": "helix",
-        "rev": "e3f9c543919bba88d978ad2250ad3391b636a06f",
-        "type": "github"
-      },
-      "original": {
-        "owner": "gj1118",
-        "repo": "helix",
-        "rev": "e3f9c543919bba88d978ad2250ad3391b636a06f",
-        "type": "github"
-      }
-    },
     "home-manager": {
       "inputs": {
         "nixpkgs": [
@@ -864,7 +842,6 @@
         "dms-plugin-diskusage": "dms-plugin-diskusage",
         "fff": "fff",
         "helium": "helium",
-        "helix-fork": "helix-fork",
         "home-manager": "home-manager",
         "mango": "mango",
         "neovim-nightly-overlay": "neovim-nightly-overlay",
@@ -893,27 +870,6 @@
         "owner": "oxalica",
         "repo": "rust-overlay",
         "rev": "5b87ee0513c29127a01ad06e9cb362ea5ce91e78",
-        "type": "github"
-      },
-      "original": {
-        "owner": "oxalica",
-        "repo": "rust-overlay",
-        "type": "github"
-      }
-    },
-    "rust-overlay_2": {
-      "inputs": {
-        "nixpkgs": [
-          "helix-fork",
-          "nixpkgs"
-        ]
-      },
-      "locked": {
-        "lastModified": 1775358767,
-        "narHash": "sha256-f2eC+WIfhjevCPQILuV08i/kmKZzYZpUvkom/33VxCA=",
-        "owner": "oxalica",
-        "repo": "rust-overlay",
-        "rev": "20fd44bc663daa53a2575e01293e24e681d62244",
         "type": "github"
       },
       "original": {

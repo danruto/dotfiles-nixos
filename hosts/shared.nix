@@ -5,7 +5,7 @@
   ];
 
   home.sessionVariables = {
-    EDITOR = "hx";
+    EDITOR = "nvim";
   };
 
   # Disable manuals until sourcehut references are removed from home-manager

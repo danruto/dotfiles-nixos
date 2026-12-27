@@ -38,6 +38,14 @@ let
     });
   });
 
+  # The nixpkgs name differs from the Python project name, which fails the
+  # metadata check in newer nixpkgs.
+  protonVpnOverlay = (final: prev: prev.lib.optionalAttrs prev.stdenv.hostPlatform.isLinux {
+    proton-vpn = prev.proton-vpn.overrideAttrs {
+      pname = "proton-vpn-gtk-app";
+    };
+  });
+
   darwinOverlay = (final: prev: {
     direnv = prev.direnv.overrideAttrs (oldAttrs: {
       env = (oldAttrs.env or { }) // {
@@ -57,7 +65,7 @@ let
     });
   });
 
-  common = [ i3ipcOverlay yaakOverlay televisionOverlay ];
+  common = [ i3ipcOverlay yaakOverlay televisionOverlay protonVpnOverlay ];
 in
 {
   inherit common;

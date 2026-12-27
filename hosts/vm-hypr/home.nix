@@ -21,7 +21,6 @@
     ../../user/lang/nix/nix.nix # nix tools
     ../../user/lang/shell/shell.nix # shell tools
     ../../user/wm/hyprland/hyprland.nix # wm
-    ../../user/apps/terminal/helix-fork.nix
     ../../user/apps/terminal/curl.nix # network request cli/tuis
     ../../user/apps/terminal/myvim.nix
     ../../user/apps/terminal/kitty.nix

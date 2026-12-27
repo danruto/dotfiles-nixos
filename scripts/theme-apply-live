@@ -12,7 +12,7 @@
 #   claude    - watches ~/.claude/themes/, reloads the active theme in place
 #   fish/starship - picked up by new processes/prompts
 #
-# Still needs a manual restart: browser, btop, gitui, helix, GTK apps.
+# Still needs a manual restart: browser, btop, gitui, GTK apps.
 set -u
 
 RUNTIME="/run/user/$(id -u)"

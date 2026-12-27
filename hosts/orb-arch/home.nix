@@ -11,7 +11,6 @@
     ../../user/apps/git/git.nix
     ../../user/apps/terminal/gpg.nix
     ../../user/apps/terminal/myvim.nix
-    ../../user/apps/terminal/helix-fork.nix
     ../../user/apps/terminal/rex.nix
     ../../user/apps/terminal/terminal-browser.nix
     # ../../user/apps/fileman/yazi.nix

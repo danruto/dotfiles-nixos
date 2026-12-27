@@ -702,17 +702,8 @@ if [ -f "$starship_src" ]; then
   } > "$out/starship.toml"
 fi
 
-# bat / helix / yazi editor themes ------------------------------------------
+# bat / yazi themes ----------------------------------------------------------
 render bat.tmTheme < "$REPO/scripts/templates/bat.tmTheme.mustache"
-
-render helix-theme.toml < "$REPO/scripts/templates/helix.toml"
-{
-  echo
-  echo '[palette]'
-  for i in 0 1 2 3 4 5 6 7 8 9 A B C D E F; do
-    printf 'base0%s = "#%s"\n' "$i" "${C[base0$i]}"
-  done
-} >> "$out/helix-theme.toml"
 
 render yazi-theme.toml < "$REPO/scripts/templates/yazi.toml"
 sed -i "s|@@battheme@@|$STATE/live/bat.tmTheme|" "$out/yazi-theme.toml"

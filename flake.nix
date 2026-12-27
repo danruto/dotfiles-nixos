@@ -27,7 +27,7 @@
         locale = "en_US.UTF-8";
         wm = "hyprland";
         wmType = "wayland";
-        editor = "hx";
+        editor = "nvim";
       };
 
       # One merged passthrough set — every input a host might want. Nix is lazy,
@@ -36,7 +36,7 @@
         inherit (inputs)
           blocklist-hosts neovim-nightly-overlay wanderer fff
           nixos-wsl niri mango nixos-hardware
-          helium dms dms-plugin-diskusage helix-fork
+          helium dms dms-plugin-diskusage
           rex;
       };
 
@@ -107,12 +107,6 @@
     blocklist-hosts = {
       url = "github:StevenBlack/hosts";
       flake = false;
-    };
-
-    helix-fork = {
-      # Pinned: 7170ccd merged upstream's once_cell removal but the fork's helix-stdx/src/time.rs still uses it. Unpin once fixed.
-      url = "github:gj1118/helix/e3f9c543919bba88d978ad2250ad3391b636a06f";
-      inputs.nixpkgs.follows = "nixpkgs-unstable";
     };
 
     neovim-nightly-overlay = {

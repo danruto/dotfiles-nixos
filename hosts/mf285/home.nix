@@ -18,7 +18,6 @@ in
     ../../user/lang/shell/shell.nix
     ../../user/apps/terminal/myvim.nix
     ../../user/apps/terminal/curl.nix
-    ../../user/apps/terminal/helix-fork.nix
     ../../user/apps/terminal/foot.nix
     ../../user/apps/terminal/rex-sync.nix
     ../../user/wm/niri/niri.nix

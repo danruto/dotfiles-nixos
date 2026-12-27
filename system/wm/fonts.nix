@@ -5,7 +5,7 @@
   fonts.fontDir.enable = true;
 
   fonts.packages = with pkgs-unstable; [
-    powerline
+    powerline-symbols
     font-awesome
     terminus_font
     nerd-fonts.jetbrains-mono

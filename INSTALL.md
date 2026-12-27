@@ -11,7 +11,7 @@ sudo nix-channel --update
 
 ## Fetch this repo and build the NixOS baseline
 ```sh
-nix-shell -p git helix
+nix-shell -p git neovim
 git clone https://github.com/danruto/dotfiles-nixos.git /tmp/configuration
 cd /tmp/configuration
 ```
