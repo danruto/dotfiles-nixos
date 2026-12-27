@@ -26,6 +26,18 @@ let
     });
   });
 
+  # Newer cargo moved build-script output, so the recipe's path to the generated
+  # man page no longer exists. Install the copy shipped in the source instead.
+  # This does nothing once the nixpkgs recipe stops using the old path.
+  televisionOverlay = (final: prev: {
+    television = prev.television.overrideAttrs (oldAttrs: {
+      postInstall = builtins.replaceStrings
+        [ "target/${prev.stdenv.hostPlatform.rust.cargoShortTarget}/assets/tv.1" ]
+        [ "man/tv.1" ]
+        oldAttrs.postInstall;
+    });
+  });
+
   darwinOverlay = (final: prev: {
     direnv = prev.direnv.overrideAttrs (oldAttrs: {
       env = (oldAttrs.env or { }) // {
@@ -45,7 +57,7 @@ let
     });
   });
 
-  common = [ i3ipcOverlay yaakOverlay ];
+  common = [ i3ipcOverlay yaakOverlay televisionOverlay ];
 in
 {
   inherit common;
