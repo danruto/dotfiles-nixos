@@ -8,7 +8,7 @@
 #   dms       - restarted (bar flickers ~1s, windows untouched)
 #   kitty     - SIGUSR1 reloads config in running windows
 #   foot      - cannot reload config; running windows repainted via OSC escapes
-#   pi        - watches ~/.pi/agent/themes/, reloads the active theme in place
+#   pig       - watches ~/.pig/agent/themes/, reloads the active theme in place
 #   claude    - watches ~/.claude/themes/, reloads the active theme in place
 #   fish/starship - picked up by new processes/prompts
 #

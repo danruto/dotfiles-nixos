@@ -1,36 +1,24 @@
 { pkgs, pkgs-unstable, pkgs-master, fff, lib, config, ... }:
 let
-  # Standalone home (e.g. orb-arch via `make hm/switch`) skips Pi: its install
-  # activation shells out to a global npm install that fails on read-only/Nix
-  # store setups, and Pi isn't wanted on that profile anyway.
-  # piEnabled = platform != "standalone";
-  piEnabled = true;
-
   fff-mcp = fff.packages.${pkgs.stdenv.hostPlatform.system}.default;
-  lazypi = pkgs.callPackage ./lazypi.nix { };
   pi-pig = pkgs.callPackage ./pi-pig.nix {
     buildGoModule = pkgs-unstable.buildGo127Module;
     go = pkgs-unstable.go_1_27;
-    agentDir = "${config.home.homeDirectory}/.pig/agent";
+    agentDir = pigAgentDir;
   };
-  pigSettings = builtins.toFile "pig-settings.json" (builtins.toJSON (import ./pig-settings.nix {
-    inherit lib;
-    base = builtins.fromJSON (builtins.readFile ./configs/pi-settings.json);
-    overlay = builtins.fromJSON (builtins.readFile ./configs/pig-settings.json);
-  }));
-  piAgentDirs = [ ".pi/agent" ".pig/agent" ];
+  pigAgentDir = "${config.home.homeDirectory}/.pig/agent";
   dsh = pkgs-unstable.callPackage ./dsh.nix { };
 
   # nixpkgs-master fetches zstd-compressed binaries; take checksums from
   # https://downloads.claude.ai/claude-code-releases/<version>/manifest.zst.json
   claude-code-unwrapped = pkgs-master.claude-code.override {
     manifest = {
-      version = "2.1.354";
+      version = "2.1.358";
       platforms = {
-        "darwin-arm64" = { binary = "claude.zst"; checksum = "a1b0784bb7e33f44664f9d5017838ccd266b2d63264b9087eb4b24e790a58ec0"; };
-        "darwin-x64" = { binary = "claude.zst"; checksum = "286138e9a6566233e8cae934e310bc314535e6dcc281d18397daf6a55b609ee9"; };
-        "linux-arm64" = { binary = "claude.zst"; checksum = "c7b5fbd26effa3ae3de5dfd302e590cba4e4fc334869b5010550899d2440512c"; };
-        "linux-x64" = { binary = "claude.zst"; checksum = "0c55b4b22dc71e21a9083c3850a413c9659d820ef7fd56dd3faaacd463317b3b"; };
+        "darwin-arm64" = { binary = "claude.zst"; checksum = "10d701d71c8f1905ae74e59ce61f726a2a2e728f4759c0d3d8e700e15ea6d817"; };
+        "darwin-x64" = { binary = "claude.zst"; checksum = "44833f3324092a27d7f2b4fe5a3f1103b10dbeaf51fb44650162fefec99537a3"; };
+        "linux-arm64" = { binary = "claude.zst"; checksum = "06b31a022bdd171be6f45e47456ef284a6f0219c697a7ca806373a8c97e5d3fa"; };
+        "linux-x64" = { binary = "claude.zst"; checksum = "b6c7bb2d1f4e027908d26d995486368c4e28b394a9f2534d3dadfbc1660b3612"; };
       };
     };
   };
@@ -59,12 +47,12 @@ let
   # `npm view @tokscale/cli-<plat> dist.integrity`.
   tokscale =
     let
-      version = "4.27.1";
+      version = "4.28.0";
       sources = {
-        "x86_64-linux" = { plat = "linux-x64-gnu"; hash = "sha512-uFbj5kOVY+RTeoz5ImPGdA4KKmfkGDKYj2Ek+dhu17i2UUdIVCpA7PGnWYwUxnefQil4j2MGPFH9SQTpc2EO0w=="; };
-        "aarch64-linux" = { plat = "linux-arm64-gnu"; hash = "sha512-lpVGDfuYbFFCiP327FNBWtfgHgOvGbqbUj2Qej8xgE26UZlqiocJuVu6gelLikMsrVk9z6bwyz1I3ap37Q2xLw=="; };
-        "x86_64-darwin" = { plat = "darwin-x64"; hash = "sha512-HQNIcv1tBqvbWgWiQSPiDIZa48yUVIJa2MVMQIpe5UPR32Tl/VknMo3+56OGakSQ10akVmiVqjBmtqr9sDjGGA=="; };
-        "aarch64-darwin" = { plat = "darwin-arm64"; hash = "sha512-3Nwi2oAluaShJ3MR3kMo6Jtvc/DaF0w6TEQMXPFMEgN+DYtEEufbpxhLDgiqY++LHejgLpDQIhyC1MiptbCXMg=="; };
+        "x86_64-linux" = { plat = "linux-x64-gnu"; hash = "sha512-wZlF+LIN94MXQvN2EZmzjDsaXr8Gc9kHSzPYbWlDDMqr1LE4HcK4KsWqpHqiEAgwdeP24ZJEBGP4Kdh8/WhDXg=="; };
+        "aarch64-linux" = { plat = "linux-arm64-gnu"; hash = "sha512-znqaLin8Zqc5QMxTtoWCCTxNMSZ+7I/tXyGNwcbZhzmhmTLzE/zeFJS71jO4DIRe1zio4Nwrbat1K1TV1la2hw=="; };
+        "x86_64-darwin" = { plat = "darwin-x64"; hash = "sha512-6dnVme4xT15nYXBBcHEnxmPRmRMChErN+PwuL4TmgeJpzDbZNe31PeFCKVjJWzDJFC4q9A7vl3fGk2enZJLjAQ=="; };
+        "aarch64-darwin" = { plat = "darwin-arm64"; hash = "sha512-fHcE2xCr6PVKhXrccThad/oJQq8+XzYwc4FH/yyoFG22t9Q5O//bPiZF4e7Rftt0u/q5dURJELyoWOTYVRigFQ=="; };
       };
       target = sources.${pkgs.stdenv.hostPlatform.system};
     in
@@ -86,21 +74,18 @@ let
       };
     };
 
-  # Not pkgs-master: Hydra never prebuilds master, so its nodejs compiles from source.
-  pi-coding-agent = pkgs-unstable.callPackage ./pi.nix { };
-
   # opencode v2 ships as prebuilt bun binaries under the @opencode/cli npm
   # scope; nixpkgs' `opencode` is still the v1 source build. Bumping means a
   # new version + four hashes from
   # `npm view @opencode/cli-<plat>@<version> dist.integrity`.
   opencode =
     let
-      version = "2.6.6";
+      version = "2.6.7";
       hashes = {
-        "x86_64-linux" = { plat = "linux-x64"; hash = "sha512-Hf7kfkEGVWB4DVRNYoVuGv6kGZXOeRmyeQQEoRJC1Y8ucGrxjlrdIg5TH8ovSnjq1v/y3PBG3lQolvMNbyVjwA=="; };
-        "aarch64-linux" = { plat = "linux-arm64"; hash = "sha512-fRVjNMeXr2wWKay90Zb31FAZQmTawM3Izwd3jOMA/FB2cF1zqfHd9ScaC6udfoay2drUxFhXqHGzj4y7P7OcrQ=="; };
-        "x86_64-darwin" = { plat = "darwin-x64"; hash = "sha512-KHHNiGzj5qJ0s1mV7SzM5HnaKL1zw2lGe3Sgox0wxXCn224EZ+abfstD3k7cE5UjNTuc1elDFIFxC+ae1V/u6g=="; };
-        "aarch64-darwin" = { plat = "darwin-arm64"; hash = "sha512-GLOV/hcst/74FYx4Zmc+RsZpmhs5pMxRhW43pl53cP+PyVZRMBfBjT6w1KVq7g1wzuxNiA2nzIAXyVdWg05PMw=="; };
+        "x86_64-linux" = { plat = "linux-x64"; hash = "sha512-4pfpm0qmYurFPWJe30ev/hw6BTub0mgdLkBgqukTsQxwOh/DIF0erJsB0mSbT6VSMJS8i/ZyHlMOQVAvSfbvRA=="; };
+        "aarch64-linux" = { plat = "linux-arm64"; hash = "sha512-AorHS/AjYMOe28JI/EWBVpNLf7eQSMpU8sGf8rK8SENixtiKGtYxPRGdwPvNUVtyf+5tuVgiwmmOiZdiS4K1Ug=="; };
+        "x86_64-darwin" = { plat = "darwin-x64"; hash = "sha512-co0JHA+WZ+C+/0DY4kt15R5+IVCOPWLJZO/nlOef4NxoKC6w7q7Ljq9YykTpQfN2jcsNTLUaxjF1vs+i3+ZACg=="; };
+        "aarch64-darwin" = { plat = "darwin-arm64"; hash = "sha512-mgAUxpX7mVpQRyMUaEFw2/bZI6GiVSr56aCCEShJGHRB+AYIG9bZhj/+v4VCITClBbUVKxu8PV1Q6F2tWAYtHw=="; };
       };
       target = hashes.${pkgs.stdenv.hostPlatform.system};
     in
@@ -138,12 +123,12 @@ let
   # to the store, so updates only come through the pin.
   antigravity =
     let
-      version = "1.6.1";
+      version = "1.6.4";
       sources = {
-        "x86_64-linux" = { url = "https://storage.googleapis.com/antigravity-public/antigravity-cli/1.6.1-5833254750781440/linux-x64/cli_linux_x64.tar.gz"; hash = "sha512-MLn0a401dPayZOpFmdmO8CbjK0bgvLFgUiHY4nlpaK33q15fr+/ec3Gbyl/DzEgf3CcWBh0EY8dpYVM+PrzywA=="; };
-        "aarch64-linux" = { url = "https://storage.googleapis.com/antigravity-public/antigravity-cli/1.6.1-5833254750781440/linux-arm/cli_linux_arm64.tar.gz"; hash = "sha512-KFthBRrNHW/0XK+Dfn7IyWf9Geuq4/n0l/HhUY2Qx+7Qz/WaXSENWfUkiGVYaOQF9P70zT2cmQjNcojt91zUdA=="; };
-        "x86_64-darwin" = { url = "https://storage.googleapis.com/antigravity-public/antigravity-cli/1.6.1-5833254750781440/darwin-x64/cli_mac_x64.tar.gz"; hash = "sha512-nBZ56ci+4XWhv+oBGzHfFiHjB4qfYOXUuDoGX2SvgPCGF7nUDZjVBXSo0JNFtsHLLM9ipfKSygCThsqNfLchXg=="; };
-        "aarch64-darwin" = { url = "https://storage.googleapis.com/antigravity-public/antigravity-cli/1.6.1-5833254750781440/darwin-arm/cli_mac_arm64.tar.gz"; hash = "sha512-1SDzuCmGIT82sFIgzm/Uskm01BpaxrGN49uBYx15u7bPmWVQ6+dOfEbGOOEengGjrwWp2Vw3XfS+lWqsTJYeeA=="; };
+        "x86_64-linux" = { url = "https://storage.googleapis.com/antigravity-public/antigravity-cli/1.6.4-4620199824064512/linux-x64/cli_linux_x64.tar.gz"; hash = "sha512-7FhEwxMM14uczbEOyb9vbslgkztMw+/nwjxqgLRjVZHSpLPMnY4lxa/gtgrd3KNFLL6mcRK63kLwkkCtXh0ycg=="; };
+        "aarch64-linux" = { url = "https://storage.googleapis.com/antigravity-public/antigravity-cli/1.6.4-4620199824064512/linux-arm/cli_linux_arm64.tar.gz"; hash = "sha512-TMymTdfriq/MBRM1D01/O0bHHCpxdR7KMpoMSStMWf5ifZ50F4bcug+wLHAUN0c5LrE4BXPOBilpCGiv7kCSZQ=="; };
+        "x86_64-darwin" = { url = "https://storage.googleapis.com/antigravity-public/antigravity-cli/1.6.4-4620199824064512/darwin-x64/cli_mac_x64.tar.gz"; hash = "sha512-ci7vLLEQwxHtoOoWHMhyNNh1kfUsOvPIf08cZAcf1MvPJzrE9GcPBtLxffwt+qSTwOzPO2ctWOl0U9pO3caNPg=="; };
+        "aarch64-darwin" = { url = "https://storage.googleapis.com/antigravity-public/antigravity-cli/1.6.4-4620199824064512/darwin-arm/cli_mac_arm64.tar.gz"; hash = "sha512-4lD9+7cgNJnmbxUWZoN4pCaVzkUAgIz8K+1XFXnA9WfWb9eRjGB4ICFoVkLPSsHMs3H4eF5bPGm26pe2tDwx6Q=="; };
       };
       target = sources.${pkgs.stdenv.hostPlatform.system};
     in
@@ -184,11 +169,8 @@ in
     opencode
     antigravity
     pkgs-unstable.codex
-    fff-mcp # on PATH so Claude/Pi MCP configs can reference `fff-mcp` by name
-  ] ++ lib.optionals piEnabled [
-    pi-coding-agent
-    lazypi
-  ] ++ lib.optionals (piEnabled && lib.meta.availableOn pkgs.stdenv.hostPlatform pi-pig) [
+    fff-mcp # on PATH so Claude/PiG MCP configs can reference `fff-mcp` by name
+  ] ++ lib.optionals (lib.meta.availableOn pkgs.stdenv.hostPlatform pi-pig) [
     pi-pig
   ];
 
@@ -206,7 +188,6 @@ in
   # this flake does not manage, so on a fresh machine register fff manually:
   #     claude mcp add --scope user fff fff-mcp
   # Verify with `claude mcp list` (expect "fff: fff-mcp - ✔ Connected").
-  # PiG inherits Pi settings with its own overlay; MCP definitions stay separate.
   home.file = (lib.foldl' lib.mergeAttrs { } (map
     (dir: {
       "${dir}/CLAUDE.md".source =
@@ -224,12 +205,9 @@ in
       config.lib.file.mkOutOfStoreSymlink "${aiConfigs}/CLAUDE.md";
     ".gemini/AGENTS.md".source =
       config.lib.file.mkOutOfStoreSymlink "${aiConfigs}/CLAUDE.md";
-  } // lib.optionalAttrs piEnabled (lib.foldl' lib.mergeAttrs { } (map
-    (dir: {
-      "${dir}/AGENTS.md".source =
-        config.lib.file.mkOutOfStoreSymlink "${aiConfigs}/CLAUDE.md";
-    })
-    piAgentDirs));
+    ".pig/agent/AGENTS.md".source =
+      config.lib.file.mkOutOfStoreSymlink "${aiConfigs}/CLAUDE.md";
+  };
 
   # settings.json can't go through home.file/mkOutOfStoreSymlink: that routes the
   # link through the read-only home-manager-files store dir, and Claude Code
@@ -289,36 +267,40 @@ in
     fi
   '';
 
-  # Pi settings stay writable in the repo. PiG gets a writable copy of the
-  # merged settings at activation; runtime writes never touch the shared base.
-  # Auth, sessions and package installations remain separate.
-  home.activation.piConfigLinks = lib.mkIf piEnabled (lib.hm.dag.entryAfter [ "writeBoundary" ] ''
-    run mkdir -p "${config.home.homeDirectory}/.pi/agent"
-    run ln -sfn "${aiConfigs}/pi-settings.json" "${config.home.homeDirectory}/.pi/agent/settings.json"
-    run mkdir -p "${config.home.homeDirectory}/.pig/agent"
+  # PiG gets a writable copy of its settings at activation, so runtime writes
+  # never touch the repo. Hermes keeps its config and data under ~/.pi/agent,
+  # its default root, even though only PiG runs it.
+  home.activation.pigConfigLinks = lib.hm.dag.entryAfter [ "writeBoundary" ] ''
+    run mkdir -p "${pigAgentDir}" "${config.home.homeDirectory}/.pi/agent" "${config.home.homeDirectory}/.pi-lens"
     run ${pkgs.runtimeShell} -c '
       set -eu
       tmp=$(${pkgs.coreutils}/bin/mktemp "$2.XXXXXX")
       trap "${pkgs.coreutils}/bin/rm -f -- \"\$tmp\"" EXIT
       ${pkgs.coreutils}/bin/install -m 600 "$1" "$tmp"
       ${pkgs.coreutils}/bin/mv -fT "$tmp" "$2"
-    ' -- "${pigSettings}" "${config.home.homeDirectory}/.pig/agent/settings.json"
-    for dir in ${lib.concatMapStringsSep " " (d: ''"${config.home.homeDirectory}/${d}"'') piAgentDirs}; do
-      run mkdir -p "$dir/extensions"
-      run ln -sfn "${aiConfigs}/pi-models.json" "$dir/models.json"
-      run ln -sfn "${aiConfigs}/pi-claude-bridge.json" "$dir/claude-bridge.json"
-    done
-    run ln -sfn "${config.home.homeDirectory}/dev/pixelbrush/pig-plugins/status/pi-text.ts" \
-      "${config.home.homeDirectory}/.pi/agent/extensions/pi-usage-status.ts"
+    ' -- "${./configs/pig-settings.json}" "${pigAgentDir}/settings.json"
+    run ln -sfn "${aiConfigs}/pi-models.json" "${pigAgentDir}/models.json"
+    run ln -sfn "${aiConfigs}/pi-claude-bridge.json" "${pigAgentDir}/claude-bridge.json"
+    run ln -sfn "${aiConfigs}/pi-lens.json" "${config.home.homeDirectory}/.pi-lens/config.json"
+    run ln -sfn "${aiConfigs}/hermes-memory-config.json" \
+      "${config.home.homeDirectory}/.pi/agent/hermes-memory-config.json"
+    # Links left by the removed Pi setup.
     for obsolete in \
-      "${config.home.homeDirectory}/.pig/agent/extensions/pi-usage-status.ts" \
-      "${config.home.homeDirectory}/.pig/agent/extensions/pig-status"; do
+      "${config.home.homeDirectory}/.pi/agent/settings.json" \
+      "${config.home.homeDirectory}/.pi/agent/models.json" \
+      "${config.home.homeDirectory}/.pi/agent/claude-bridge.json" \
+      "${config.home.homeDirectory}/.pi/agent/extensions/pi-usage-status.ts" \
+      "${pigAgentDir}/extensions/pi-usage-status.ts" \
+      "${pigAgentDir}/extensions/pig-status" \
+      "${pigAgentDir}/themes"; do
       if [ -L "$obsolete" ]; then
         run rm -f "$obsolete"
       fi
     done
-    run mkdir -p "${config.home.homeDirectory}/.pi/agent/themes"
-    run ln -sfn "${config.home.homeDirectory}/.pi/agent/themes" \
-      "${config.home.homeDirectory}/.pig/agent/themes"
-  '');
+    run mkdir -p "${pigAgentDir}/themes"
+    oldTheme="${config.home.homeDirectory}/.pi/agent/themes/base16.json"
+    if [ -f "$oldTheme" ] && [ ! -e "${pigAgentDir}/themes/base16.json" ]; then
+      run cp "$oldTheme" "${pigAgentDir}/themes/base16.json"
+    fi
+  '';
 }

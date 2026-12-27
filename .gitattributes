@@ -4,4 +4,4 @@ user/apps/ai/configs/settings.json merge=keep-local
 user/apps/terminal/configs/herdr-app/** text eol=lf
 
 user/apps/ai/configs/settings.json filter=jsonsort
-user/apps/ai/configs/pi-settings.json filter=jsonsort
+user/apps/ai/configs/pig-settings.json filter=jsonsort

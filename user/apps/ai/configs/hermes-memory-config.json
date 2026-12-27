@@ -1,0 +1,7 @@
+{
+  "lazyInitialization": true,
+  "memoryPolicyStyle": "compact",
+  "nudgeInterval": 30,
+  "nudgeToolCalls": 60,
+  "reviewRecentMessages": 40
+}

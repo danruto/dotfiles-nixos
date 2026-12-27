@@ -147,7 +147,7 @@ hm/switch:
 hm2/switch:
 	ulimit -n 8192; nix run home-manager/release-26.05 -- switch --flake '.#danruto@dev-arch'
 
-# Bump the hand-pinned upstream packages. `make bump PKG="pi opencode"` for a subset.
+# Bump the hand-pinned upstream packages. `make bump PKG="pig opencode"` for a subset.
 bump:
 	./scripts/bump $(PKG)
 

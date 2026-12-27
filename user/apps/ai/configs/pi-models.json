@@ -1,5 +1,98 @@
 {
   "providers": {
+    "exe-anthropic": {
+      "api": "anthropic-messages",
+      "apiKey": "exe-relay",
+      "baseUrl": "http://localhost:18080/anthropic",
+      "models": [
+        {
+          "contextWindow": 200000,
+          "id": "claude-opus-5-5",
+          "input": [
+            "text",
+            "image"
+          ],
+          "maxTokens": 64000,
+          "name": "Claude Opus 5.5 (exe)",
+          "reasoning": true
+        },
+        {
+          "contextWindow": 200000,
+          "id": "claude-sonnet-5-5",
+          "input": [
+            "text",
+            "image"
+          ],
+          "maxTokens": 64000,
+          "name": "Claude Sonnet 5.5 (exe)",
+          "reasoning": true
+        },
+        {
+          "contextWindow": 200000,
+          "id": "claude-haiku-5-5",
+          "input": [
+            "text",
+            "image"
+          ],
+          "maxTokens": 64000,
+          "name": "Claude Haiku 5.5 (exe)",
+          "reasoning": true
+        },
+        {
+          "contextWindow": 200000,
+          "id": "claude-fable-5-2",
+          "input": [
+            "text",
+            "image"
+          ],
+          "maxTokens": 64000,
+          "name": "Claude Fable 5.2 (exe)",
+          "reasoning": true
+        }
+      ],
+      "name": "exe.dev (Anthropic)"
+    },
+    "exe-openai": {
+      "api": "openai-responses",
+      "apiKey": "exe-relay",
+      "baseUrl": "http://localhost:18080/openai/v1",
+      "models": [
+        {
+          "contextWindow": 400000,
+          "id": "gpt-6.2-sol",
+          "input": [
+            "text",
+            "image"
+          ],
+          "maxTokens": 64000,
+          "name": "GPT-6.2 Sol (exe)",
+          "reasoning": true
+        },
+        {
+          "contextWindow": 400000,
+          "id": "gpt-6.1-sol",
+          "input": [
+            "text",
+            "image"
+          ],
+          "maxTokens": 64000,
+          "name": "GPT-6.1 Sol (exe)",
+          "reasoning": true
+        },
+        {
+          "contextWindow": 400000,
+          "id": "gpt-5.6-luna",
+          "input": [
+            "text",
+            "image"
+          ],
+          "maxTokens": 64000,
+          "name": "GPT-5.6 Luna (exe)",
+          "reasoning": true
+        }
+      ],
+      "name": "exe.dev (OpenAI)"
+    },
     "openai": {
       "modelOverrides": {
         "gpt-5.6-luna": {
@@ -17,114 +110,6 @@
       }
     },
     "openai-codex": {
-      "models": [
-        {
-          "id": "gpt-6.2-sol",
-          "name": "GPT-6.2 Sol",
-          "api": "openai-codex-responses",
-          "reasoning": true,
-          "input": [
-            "text",
-            "image"
-          ],
-          "cost": {
-            "input": 2,
-            "output": 10,
-            "cacheRead": 0.1,
-            "cacheWrite": 2.5,
-            "tiers": [
-              {
-                "inputTokensAbove": 272000,
-                "input": 4,
-                "output": 15,
-                "cacheRead": 0.2,
-                "cacheWrite": 5
-              }
-            ]
-          },
-          "contextWindow": 872000,
-          "maxTokens": 128000,
-          "thinkingLevelMap": {
-            "off": null,
-            "minimal": "low",
-            "low": "low",
-            "medium": "medium",
-            "high": "high",
-            "xhigh": "xhigh",
-            "max": "max"
-          },
-          "compat": {
-            "supportsOpenAIGrammarTools": true,
-            "supportsAdditionalTools": true,
-            "supportsToolSearch": true,
-            "supportsMidConvoSystemMessages": true,
-            "supportsMidConvoEffort": true
-          },
-          "inputLimits": {
-            "images": {
-              "resize": {
-                "maxWidth": 2000,
-                "maxHeight": 2000,
-                "maxBytes": 4718592,
-                "jpegQuality": 80
-              }
-            }
-          }
-        },
-        {
-          "id": "gpt-6.3-astra",
-          "name": "GPT-6.3 Astra",
-          "api": "openai-codex-responses",
-          "reasoning": true,
-          "input": [
-            "text",
-            "image"
-          ],
-          "cost": {
-            "input": 8,
-            "output": 40,
-            "cacheRead": 0.4,
-            "cacheWrite": 10,
-            "tiers": [
-              {
-                "inputTokensAbove": 272000,
-                "input": 16,
-                "output": 60,
-                "cacheRead": 0.8,
-                "cacheWrite": 20
-              }
-            ]
-          },
-          "contextWindow": 872000,
-          "maxTokens": 128000,
-          "thinkingLevelMap": {
-            "off": null,
-            "minimal": "low",
-            "low": "low",
-            "medium": "medium",
-            "high": "high",
-            "xhigh": "xhigh",
-            "max": "max"
-          },
-          "compat": {
-            "supportsOpenAIGrammarTools": true,
-            "supportsAdditionalTools": true,
-            "supportsToolSearch": true,
-            "supportsMidConvoSystemMessages": true,
-            "supportsMidConvoEffort": true
-          },
-          "inputLimits": {
-            "images": {
-              "resize": {
-                "maxWidth": 2000,
-                "maxHeight": 2000,
-                "maxBytes": 4718592,
-                "jpegQuality": 80
-              }
-            }
-          }
-        }
-      ],
       "modelOverrides": {
         "gpt-5.6-luna": {
           "contextWindow": 872000
@@ -138,98 +123,113 @@
         "gpt-6.1-sol": {
           "contextWindow": 500000
         }
-      }
-    },
-    "exe-anthropic": {
-      "name": "exe.dev (Anthropic)",
-      "baseUrl": "http://localhost:18080/anthropic",
-      "api": "anthropic-messages",
-      "apiKey": "exe-relay",
+      },
       "models": [
         {
-          "id": "claude-opus-5-5",
-          "name": "Claude Opus 5.5 (exe)",
-          "reasoning": true,
-          "input": [
-            "text",
-            "image"
-          ],
-          "contextWindow": 200000,
-          "maxTokens": 64000
-        },
-        {
-          "id": "claude-sonnet-5-5",
-          "name": "Claude Sonnet 5.5 (exe)",
-          "reasoning": true,
-          "input": [
-            "text",
-            "image"
-          ],
-          "contextWindow": 200000,
-          "maxTokens": 64000
-        },
-        {
-          "id": "claude-haiku-5-5",
-          "name": "Claude Haiku 5.5 (exe)",
-          "reasoning": true,
-          "input": [
-            "text",
-            "image"
-          ],
-          "contextWindow": 200000,
-          "maxTokens": 64000
-        },
-        {
-          "id": "claude-fable-5-2",
-          "name": "Claude Fable 5.2 (exe)",
-          "reasoning": true,
-          "input": [
-            "text",
-            "image"
-          ],
-          "contextWindow": 200000,
-          "maxTokens": 64000
-        }
-      ]
-    },
-    "exe-openai": {
-      "name": "exe.dev (OpenAI)",
-      "baseUrl": "http://localhost:18080/openai/v1",
-      "api": "openai-responses",
-      "apiKey": "exe-relay",
-      "models": [
-        {
+          "api": "openai-codex-responses",
+          "compat": {
+            "supportsAdditionalTools": true,
+            "supportsMidConvoEffort": true,
+            "supportsMidConvoSystemMessages": true,
+            "supportsOpenAIGrammarTools": true,
+            "supportsToolSearch": true
+          },
+          "contextWindow": 872000,
+          "cost": {
+            "cacheRead": 0.1,
+            "cacheWrite": 2.5,
+            "input": 2,
+            "output": 10,
+            "tiers": [
+              {
+                "cacheRead": 0.2,
+                "cacheWrite": 5,
+                "input": 4,
+                "inputTokensAbove": 272000,
+                "output": 15
+              }
+            ]
+          },
           "id": "gpt-6.2-sol",
-          "name": "GPT-6.2 Sol (exe)",
-          "reasoning": true,
           "input": [
             "text",
             "image"
           ],
-          "contextWindow": 400000,
-          "maxTokens": 64000
+          "inputLimits": {
+            "images": {
+              "resize": {
+                "jpegQuality": 80,
+                "maxBytes": 4718592,
+                "maxHeight": 2000,
+                "maxWidth": 2000
+              }
+            }
+          },
+          "maxTokens": 128000,
+          "name": "GPT-6.2 Sol",
+          "reasoning": true,
+          "thinkingLevelMap": {
+            "high": "high",
+            "low": "low",
+            "max": "max",
+            "medium": "medium",
+            "minimal": "low",
+            "off": null,
+            "xhigh": "xhigh"
+          }
         },
         {
-          "id": "gpt-6.1-sol",
-          "name": "GPT-6.1 Sol (exe)",
-          "reasoning": true,
+          "api": "openai-codex-responses",
+          "compat": {
+            "supportsAdditionalTools": true,
+            "supportsMidConvoEffort": true,
+            "supportsMidConvoSystemMessages": true,
+            "supportsOpenAIGrammarTools": true,
+            "supportsToolSearch": true
+          },
+          "contextWindow": 872000,
+          "cost": {
+            "cacheRead": 0.4,
+            "cacheWrite": 10,
+            "input": 8,
+            "output": 40,
+            "tiers": [
+              {
+                "cacheRead": 0.8,
+                "cacheWrite": 20,
+                "input": 16,
+                "inputTokensAbove": 272000,
+                "output": 60
+              }
+            ]
+          },
+          "id": "gpt-6.3-astra",
           "input": [
             "text",
             "image"
           ],
-          "contextWindow": 400000,
-          "maxTokens": 64000
-        },
-        {
-          "id": "gpt-5.6-luna",
-          "name": "GPT-5.6 Luna (exe)",
+          "inputLimits": {
+            "images": {
+              "resize": {
+                "jpegQuality": 80,
+                "maxBytes": 4718592,
+                "maxHeight": 2000,
+                "maxWidth": 2000
+              }
+            }
+          },
+          "maxTokens": 128000,
+          "name": "GPT-6.3 Astra",
           "reasoning": true,
-          "input": [
-            "text",
-            "image"
-          ],
-          "contextWindow": 400000,
-          "maxTokens": 64000
+          "thinkingLevelMap": {
+            "high": "high",
+            "low": "low",
+            "max": "max",
+            "medium": "medium",
+            "minimal": "low",
+            "off": null,
+            "xhigh": "xhigh"
+          }
         }
       ]
     }

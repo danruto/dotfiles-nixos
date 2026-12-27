@@ -1,12 +1,73 @@
 {
-  "excludePackages": [
-    "npm:pi-claude-bridge",
-    "npm:@narumitw/pi-usage",
-    "git:github.com/algal/pi-openai-server-compaction"
-  ],
+  "autocompleteMaxVisible": 5,
+  "defaultModel": "gpt-6.2-sol",
+  "defaultProvider": "openai-codex",
+  "defaultThinkingLevel": "high",
+  "deviceId": "35da7abf-1268-4b0c-9e75-60441d4da5ee",
+  "enableInstallTelemetry": false,
+  "extensionChangelogVersions": {
+    "{\"source\":\"git:github.com/davebcn87/pi-autoresearch\",\"scope\":\"user\"}": "2.4.0",
+    "{\"source\":\"git:github.com/tintinweb/pi-manage-todo-list\",\"scope\":\"user\"}": "0.4.0",
+    "{\"source\":\"npm:@tmustier/pi-raw-paste\",\"scope\":\"user\"}": "0.1.3",
+    "{\"source\":\"npm:pi-interactive-shell\",\"scope\":\"user\"}": "0.18.0",
+    "{\"source\":\"npm:pi-subagents\",\"scope\":\"user\"}": "0.90.0",
+    "{\"source\":\"npm:pi-web-access\",\"scope\":\"user\"}": "0.48.0"
+  },
   "extensions": [],
+  "fullscreenExitOutput": "resume-hint",
+  "hideThinkingBlock": true,
+  "lastChangelogVersion": "1.10.0",
   "packages": [
+    "git:github.com/davebcn87/pi-autoresearch",
+    "git:github.com/tintinweb/pi-manage-todo-list",
+    "npm:@ff-labs/pi-fff",
+    "npm:@tmustier/pi-raw-paste",
+    "npm:pi-add-dir",
+    "npm:pi-ask-user",
+    "npm:pi-btw",
+    "npm:pi-interactive-shell",
+    "npm:pi-intercom",
+    {
+      "extensions": [],
+      "source": "npm:pi-lens@4.4.5"
+    },
+    "../../dotfiles-nixos/user/apps/ai/configs/pi-lens-patched.ts",
+    "npm:pi-markdown-preview",
+    "npm:pi-skill-arg-hints",
+    "npm:pi-subagents",
+    "npm:pi-web-access",
+    {
+      "extensions": [],
+      "source": "npm:pi-hermes-memory@0.9.11"
+    },
+    "../../dotfiles-nixos/user/apps/ai/configs/pi-hermes-patched.ts",
+    "../../dev/pixelbrush/pb-skills",
     "git:github.com/balcsida/pig-claude-bridge@670c5a379a9843db82ea069aad840f71099afde2",
     "../../dev/pixelbrush/pig-plugins"
-  ]
+  ],
+  "quietStartup": true,
+  "subagents": {
+    "agentOverrides": {
+      "context-builder": {
+        "model": ""
+      },
+      "planner": {
+        "model": ""
+      },
+      "researcher": {
+        "model": ""
+      },
+      "reviewer": {
+        "model": ""
+      },
+      "scout": {
+        "model": ""
+      },
+      "worker": {
+        "model": ""
+      }
+    }
+  },
+  "theme": "base16",
+  "tuiMode": "fullscreen"
 }

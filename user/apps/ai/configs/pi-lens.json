@@ -1,0 +1,11 @@
+{
+  "autofix": {
+    "enabled": false
+  },
+  "contextInjection": {
+    "enabled": false
+  },
+  "readGuard": {
+    "enabled": false
+  }
+}

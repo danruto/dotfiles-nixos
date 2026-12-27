@@ -3,10 +3,10 @@
 }:
 
 let
-  version = "0.9.5";
+  version = "0.9.6";
   goVersion = "1.27.5";
   goSrcHash = "sha256-cri6xmlmaxpycG8HA7q/iTbzFhg6/UzcR5rbKlmzR3k=";
-  upstreamRevision = "f60fd482c6cf5add50499e6d4850b88c6f783629";
+  upstreamRevision = "6815f23d4601e255972e07a11c15347d7f618311";
   platforms = [ "x86_64-linux" "aarch64-linux" "aarch64-darwin" ];
   # PiG pins an exact Go patch release; build it when nixpkgs has not caught up yet.
   toolchain = if go.version == goVersion then go else go.overrideAttrs {
@@ -23,10 +23,10 @@ in
 
   src = fetchurl {
     url = "https://github.com/MichaelKinsy/PiG/archive/refs/tags/v${version}.tar.gz";
-    hash = "sha256-Cto86gYkCTuziBfaxjDkX5YheHeudc/pjiCsQHiJQMk=";
+    hash = "sha256-T+0JHelX1a/+Mbth1tMc66mL788d5iUzepxRVjA9B3k=";
   };
 
-  vendorHash = "sha256-NXfABKA59fD2LPggiht6Bj7RUF6MoOrU+j3vhREX8do=";
+  vendorHash = "sha256-0NaZmbIi9WvFQSI5pPMFmz/S6/bcd7EofiSb04tmUl0=";
   proxyVendor = true;
   subPackages = [ "cmd/pig" ];
   # The extension host needs the Go compiler at runtime.

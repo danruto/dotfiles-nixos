@@ -23,8 +23,8 @@ The updater does not relax the pinned Go compiler and compatibility-version chec
 
 ## Hermes 0.9.11
 
-The shared Pi settings disable the npm extension entry and load
-`pi-hermes-patched.ts` instead. PiG inherits this choice. Both hosts retain eager
+The PiG settings disable the npm extension entry and load
+`pi-hermes-patched.ts` instead. The patch supports eager and lazy
 memory initialization, automatic learning, indexing, recovery and final saves.
 
 The patch moves startup `quick_check` onto a read-only SQLite connection in a
@@ -45,15 +45,15 @@ HERMES_PACKAGE=PATCHED_PACKAGE node --import tsx --test scripts/ai/hermes/test-i
 
 The integrity checks need a TypeScript loader such as `tsx` and the package's
 production dependencies. They use disposable databases, not personal memory.
-Run the matching upstream regressions and normal Pi/PiG launches before
+Run the matching upstream regressions and a normal PiG launch before
 updating the deployed patch.
 
 ## Lens 4.4.5
 
-Pi installs `npm:pi-lens@4.4.5` normally. No source checkout, fork publication,
+PiG installs `npm:pi-lens@4.4.5` normally. No source checkout, fork publication,
 or development dependencies are needed on other machines.
 
-The npm package's extension entry is disabled in Pi settings. The adjacent
+The npm package's extension entry is disabled in PiG settings. The adjacent
 `pi-lens-patched.ts` entry is a small loader, not another Lens distribution:
 
 1. Check the installed package name and version.
@@ -62,7 +62,7 @@ The npm package's extension entry is disabled in Pi settings. The adjacent
 4. Apply the runtime edits and verify the resulting hash.
 5. Atomically replace the bundle, then load its extension factory.
 
-After an install or reinstall restores the original bundle, the next Pi
+After an install or reinstall restores the original bundle, the next PiG
 startup reapplies the patch before loading Lens. A version or hash mismatch
 reports an extension error and leaves Lens unloaded rather than loading an
 unpatched or unknown version. Skills still come from the npm package.

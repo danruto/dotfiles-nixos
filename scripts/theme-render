@@ -271,8 +271,8 @@ render gitui-theme.ron <<'EOF'
 )
 EOF
 
-# pi -------------------------------------------------------------------------
-# pi loads custom themes from ~/.pi/agent/themes/*.json and hot-reloads the
+# pig ------------------------------------------------------------------------
+# pig loads custom themes from ~/.pig/agent/themes/*.json and hot-reloads the
 # active one by watching that directory, so the rendered theme is written
 # straight into it rather than symlinked in: a symlink swap to a different
 # state dir would never produce an event on the watched directory.
@@ -353,8 +353,8 @@ render pi-theme.json <<'EOF'
   }
 }
 EOF
-mkdir -p "$HOME/.pi/agent/themes"
-cp "$out/pi-theme.json" "$HOME/.pi/agent/themes/base16.json"
+mkdir -p "$HOME/.pig/agent/themes"
+cp "$out/pi-theme.json" "$HOME/.pig/agent/themes/base16.json"
 
 # claude code ---------------------------------------------------------------
 # Claude Code loads custom themes from <config dir>/themes/*.json, watches that
