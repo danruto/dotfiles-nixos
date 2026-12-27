@@ -57,6 +57,11 @@ export function fromRex(layout, termOf) {
   ]);
 }
 
+// Whether any block of a window runs on another Rex server than this one.
+export function runsElsewhere(win, hostId) {
+  return (win.layers || []).some((l) => (l.blocks || []).some((b) => b.host_id && b.host_id !== hostId));
+}
+
 // Shape and terminals, not sizes: dragging a divider isn't a structural change.
 export function sig(n) {
   if (!n) return "";

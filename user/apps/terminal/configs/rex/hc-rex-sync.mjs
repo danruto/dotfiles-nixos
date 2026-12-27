@@ -136,7 +136,7 @@ async function loadDocs() {
 
 // Rex -------------------------------------------------------------------------
 
-const REX_READS = new Set(["session.list", "session.view", "block.method"]);
+const REX_READS = new Set(["server.status", "session.list", "session.view", "block.method"]);
 
 function fakeRex(method, args) {
   const count = (l) => (!l ? 0 : l.block ? 1 : count(l.split.before) + count(l.split.after));
@@ -216,11 +216,21 @@ function tiled(win) {
   return win.layers?.find((l) => l.kind === "tiled")?.layout ?? null;
 }
 
+// A tab whose program runs on another Rex server belongs to whoever opened it.
+// Swapping it for an hc terminal would end that program, so it's left out. A tab
+// that is already mirrored stays in, or it would look closed.
 async function snapshotRex() {
+  const { host_id: hostId } = await rex("server.status");
+  if (!hostId) throw new Error("rex server.status gave no host_id");
   const list = (await rex("session.list")).sessions || [];
+  const mirrored = new Set([...Object.values(state.tabs), ...Object.values(state.helpers)].map((t) => t.window));
   const sessions = new Map();
   for (const s of list) {
-    sessions.set(s.session_id, await rex("session.view", { session_id: s.session_id }));
+    const view = await rex("session.view", { session_id: s.session_id });
+    const all = view.windows || [];
+    view.windows = all.filter((w) => mirrored.has(w.window_id) || !tree.runsElsewhere(w, hostId));
+    view.hasForeign = view.windows.length < all.length;
+    sessions.set(s.session_id, view);
   }
   return { order: list.map((s) => s.session_id), sessions };
 }
@@ -363,6 +373,8 @@ async function pullRex(doc, rx, stale) {
 
   for (const sessionId of rx.order) {
     if (knownSessions.has(sessionId)) continue;
+    const view = rx.sessions.get(sessionId);
+    if (view.hasForeign && (state.first || view.windows.length === 0)) continue;
     if (state.first) {
       stale.push(sessionId);
       continue;
@@ -370,7 +382,6 @@ async function pullRex(doc, rx, stale) {
     // A Rex session the docs don't know yet belongs to the local doc; remote
     // docs only describe the spaces they already list.
     if (machine) continue;
-    const view = rx.sessions.get(sessionId);
     const space = { id: newId("sp"), name: view.label, folder: "", tabs: [] };
     for (const [i, win] of (view.windows || []).entries()) {
       const tab = await adoptWindow(sessionId, win, space, i);

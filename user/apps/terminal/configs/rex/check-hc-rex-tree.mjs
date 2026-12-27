@@ -93,4 +93,10 @@ assert.equal(col.type, "row", "a column-only tab still has a row root");
 assert.equal(col.children.length, 1);
 assert.equal(col.children[0].type, "column");
 
+const onHosts = (...hosts) => ({ layers: [{ kind: "tiled", blocks: hosts.map((host_id) => ({ host_id })) }] });
+assert.equal(tree.runsElsewhere(onHosts("here"), "here"), false, "a shell of this server is mirrored");
+assert.equal(tree.runsElsewhere(onHosts("there"), "here"), true, "another server's program is not");
+assert.equal(tree.runsElsewhere(onHosts("here", "there"), "here"), true, "nor a tab that has one beside a shell");
+assert.equal(tree.runsElsewhere(onHosts(undefined), "here"), false, "a block without a host is this server's");
+
 console.log("ok");
