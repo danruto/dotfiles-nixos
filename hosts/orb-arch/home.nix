@@ -1,4 +1,4 @@
-{ pkgs, lib, editor, ... }:
+{ pkgs, lib, editor, hostname, ... }:
 
 {
   programs.home-manager.enable = true;
@@ -57,7 +57,7 @@
   home.packages = with pkgs; [
     noto-fonts
     acli
-  ];
+  ] ++ lib.optional (hostname == "orb-arch") wl-clipboard;
 
   programs.nix-index = {
     enable = true;
