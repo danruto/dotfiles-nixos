@@ -7,6 +7,6 @@ result
 .env
 
 # Local machine-specific configuration
-# config.local.nix
+config.local.nix
 .pb
 docs/

@@ -25,19 +25,16 @@ in
       user.name = name;
       user.email = email;
       alias.hd = "diff";
-      # Tools reorder keys in these files; sorting on commit hides order-only churn.
-      filter.jsonsort = {
-        clean = "${pkgs.jq}/bin/jq -S .";
-        smudge = "cat";
-      };
+      # Tools reorder keys in these files; sort only for display. A clean filter
+      # would leave unsorted commits permanently dirty, which blocks pulls.
+      diff.json.textconv = "${pkgs.jq}/bin/jq -S .";
       merge.autoStash = true;
       pull.rebase = true;
       rebase.autoStash = true;
-      # Agent-rewritten files (see .gitattributes): keep the local copy on merge
-      # instead of conflicting on every pull.
-      merge."keep-local" = {
-        name = "keep the local version";
-        driver = "true";
+      # Agent-rewritten files (see .gitattributes): merge by key, not by line.
+      merge.json = {
+        name = "three-way JSON merge";
+        driver = "${pkgs.jq}/bin/jq -S -n --slurpfile o %O --slurpfile a %A --slurpfile b %B -f ${./json-merge.jq} > %A.tmp && mv %A.tmp %A";
       };
     };
     includes = [

@@ -1,0 +1,20 @@
+#!/usr/bin/env bash
+set -euo pipefail
+prog=$(dirname "$0")/../user/apps/git/json-merge.jq
+
+check() {
+  local got
+  got=$(jq -cS -n --slurpfile o <(echo "$2") --slurpfile a <(echo "$3") --slurpfile b <(echo "$4") -f "$prog")
+  [ "$got" = "$5" ] || { echo "FAIL $1: got $got, want $5" >&2; exit 1; }
+}
+
+#     name                     base                     upstream                 local                    want
+check "both sides add"         '{"m":{}}'               '{"m":{"u":1}}'          '{"m":{"l":1}}'          '{"m":{"l":1,"u":1}}'
+check "local wins conflict"    '{"a":1}'                '{"a":2}'                '{"a":3}'                '{"a":3}'
+check "upstream-only change"   '{"a":1,"b":1}'          '{"a":2,"b":1}'          '{"b":2,"a":1}'          '{"a":2,"b":2}'
+check "upstream delete"        '{"a":1,"b":1}'          '{"b":1}'                '{"a":1,"b":2}'          '{"b":2}'
+check "local delete"           '{"a":1,"b":1}'          '{"a":1,"b":2}'          '{"b":1}'                '{"b":2}'
+check "delete keeps an edit"   '{"a":1}'                '{}'                     '{"a":2}'                '{"a":2}'
+check "false and null kept"    '{"a":true}'             '{"a":true,"n":null}'    '{"a":false}'            '{"a":false,"n":null}'
+check "lists add and remove"   '{"l":["x","y","z"]}'    '{"l":["y","z","u"]}'    '{"l":["x","y","l"]}'    '{"l":["y","u","l"]}'
+echo "json-merge: ok"

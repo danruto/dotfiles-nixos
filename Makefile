@@ -5,8 +5,9 @@ NIXPORT ?= 22
 
 # Same as inside `flake.nix`
 NIXUSER ?= danruto
-# Profile comes from config.local.nix (see config.local.nix.sample)
-PROFILE := $(shell grep 'profile = ' config.local.nix | sed -E 's/.*profile = "([^"]+)".*/\1/')
+# Profile comes from the untracked config.local.nix (see config.local.nix.sample),
+# or the hostname when that file is missing
+PROFILE := $(or $(shell grep 'profile = ' config.local.nix 2>/dev/null | sed -E 's/.*profile = "([^"]+)".*/\1/'),$(shell hostname -s))
 
 SSH_OPTIONS=-o PubkeyAuthentication=no -o UserKnownHostsFile=/dev/null -o StrictHostKeyChecking=no
 UNAME := $(shell uname)
