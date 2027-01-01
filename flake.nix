@@ -34,7 +34,7 @@
       # so unused inputs on a given host cost nothing.
       baseSpecialArgs = {
         inherit (inputs)
-          blocklist-hosts neovim-nightly-overlay wanderer fff
+          blocklist-hosts neovim-nightly-overlay wanderer
           nixos-wsl niri mango nixos-hardware
           helium dms dms-plugin-diskusage
           rex;
@@ -140,11 +140,6 @@
     wanderer = {
       url = "github:fonger900/wanderer";
       flake = false;
-    };
-
-    fff = {
-      url = "github:dmtrKovalenko/fff";
-      inputs.nixpkgs.follows = "nixpkgs-unstable";
     };
 
     # Needs the token in /etc/nix/netrc (machine pkgs.superlogical.com)

@@ -57,6 +57,10 @@ with lib;
   security.polkit.enable = true;
 
   nix.settings.download-buffer-size = 524288000;
+  # The default runs 20 builds with 20 threads each, which starves timing-sensitive
+  # tests and slows every build. Four builds of eight threads suits 20 cores.
+  nix.settings.max-jobs = 4;
+  nix.settings.cores = 8;
 
   # Community binary caches (nix-community, hyprland) are now shared across all
   # NixOS hosts via system/nix/binary-caches.nix (wired in lib/mkSystem.nix).

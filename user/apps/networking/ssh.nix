@@ -1,23 +1,7 @@
 { lib, pkgs, pkgs-unstable, username, ... }:
 
 let
-  version = "2026.10.4";
-  cloudflared = pkgs-unstable.cloudflared.overrideAttrs {
-    inherit version;
-    src = pkgs-unstable.fetchFromGitHub {
-      owner = "cloudflare";
-      repo = "cloudflared";
-      tag = version;
-      hash = "sha256-HuKjytbGutwjUMepozeUmeeHczm4qI7vMvS+hgLsaZ0=";
-    };
-    vendorHash = "sha256-WtGk5HE6PxAWqwvj8mAAzobuoSw+y6BqBEEB0hRQafk=";
-    ldflags = [
-      "-s"
-      "-w"
-      "-X main.Version=${version}"
-      "-X github.com/cloudflare/cloudflared/cmd/cloudflared/updater.BuiltForPackageManager=nixpkgs"
-    ];
-  };
+  inherit (pkgs-unstable) cloudflared;
 in
 {
   home.packages = [ cloudflared ];

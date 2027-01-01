@@ -1,4 +1,4 @@
-{ lib, pkgs, pkgs-unstable, neovim-nightly-overlay, fff, ... }:
+{ lib, pkgs, pkgs-unstable, neovim-nightly-overlay, ... }:
 
 let
   tree-sitter-blood = pkgs-unstable.neovimUtils.grammarToPlugin (pkgs-unstable.tree-sitter.buildGrammar {
@@ -196,7 +196,7 @@ in
           # { name = "mini.statusbar"; path = mini-nvim; }
           # { name = "mini.trailspace"; path = mini-nvim; }
           flash-nvim
-          fff.packages.${pkgs.stdenv.hostPlatform.system}.fff-nvim
+          pkgs-unstable.vimPlugins.fff-nvim
 
           # UI
           tiny-inline-diagnostic-nvim

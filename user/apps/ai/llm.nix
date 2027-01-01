@@ -1,6 +1,6 @@
-{ pkgs, pkgs-unstable, pkgs-master, fff, lib, config, ... }:
+{ pkgs, pkgs-unstable, pkgs-master, lib, config, ... }:
 let
-  fff-mcp = fff.packages.${pkgs.stdenv.hostPlatform.system}.default;
+  inherit (pkgs-unstable) fff-mcp;
   pi-pig = pkgs.callPackage ./pi-pig.nix {
     buildGoModule = pkgs-unstable.buildGo127Module;
     go = pkgs-unstable.go_1_27;
